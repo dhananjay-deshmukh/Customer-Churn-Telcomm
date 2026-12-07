@@ -1,0 +1,165 @@
+{
+  "dataset": "IBM Telco Customer Churn",
+  "source": "https://www.kaggle.com/datasets/blastchar/telco-customer-churn",
+  "rows": 7043,
+  "n_features": 19,
+  "target": "Churn",
+  "positive_class": "Churn = Yes (encoded 1)",
+  "churn_rate": 0.2654,
+  "majority_baseline_accuracy": 0.7346,
+  "numeric_cols": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "categorical_cols": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "category_values": {
+    "gender": [
+      "Female",
+      "Male"
+    ],
+    "SeniorCitizen": [
+      "No",
+      "Yes"
+    ],
+    "Partner": [
+      "No",
+      "Yes"
+    ],
+    "Dependents": [
+      "No",
+      "Yes"
+    ],
+    "PhoneService": [
+      "No",
+      "Yes"
+    ],
+    "MultipleLines": [
+      "No",
+      "No phone service",
+      "Yes"
+    ],
+    "InternetService": [
+      "DSL",
+      "Fiber optic",
+      "No"
+    ],
+    "OnlineSecurity": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "OnlineBackup": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "DeviceProtection": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "TechSupport": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "StreamingTV": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "StreamingMovies": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "Contract": [
+      "Month-to-month",
+      "One year",
+      "Two year"
+    ],
+    "PaperlessBilling": [
+      "No",
+      "Yes"
+    ],
+    "PaymentMethod": [
+      "Bank transfer (automatic)",
+      "Credit card (automatic)",
+      "Electronic check",
+      "Mailed check"
+    ]
+  },
+  "numeric_ranges": {
+    "tenure": [
+      0.0,
+      72.0
+    ],
+    "MonthlyCharges": [
+      18.25,
+      118.75
+    ],
+    "TotalCharges": [
+      0.0,
+      8684.8
+    ]
+  },
+  "cleaning": [
+    "drop customerID",
+    "TotalCharges -> numeric, 11 blanks (all tenure 0) filled with 0",
+    "SeniorCitizen 0/1 -> 'No'/'Yes'",
+    "Churn Yes/No -> 1/0",
+    "22 feature-identical rows kept; no outliers removed"
+  ],
+  "split": {
+    "test_size": 0.2,
+    "stratify": true,
+    "random_state": 42,
+    "train_rows": 5634,
+    "test_rows": 1409
+  },
+  "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "primary_metric": "average_precision",
+  "encoded_columns": 46,
+  "top_associations_cramers_v": {
+    "Contract": 0.41,
+    "OnlineSecurity": 0.347,
+    "TechSupport": 0.343,
+    "InternetService": 0.322,
+    "PaymentMethod": 0.303,
+    "OnlineBackup": 0.292,
+    "DeviceProtection": 0.282,
+    "StreamingTV": 0.231
+  },
+  "churn_rate_by_tenure_band": {
+    "0\u20136": 0.529,
+    "7\u201312": 0.359,
+    "13\u201324": 0.287,
+    "25\u201348": 0.204,
+    "49\u201372": 0.095
+  },
+  "known_redundancies": [
+    "TotalCharges ~= tenure * MonthlyCharges (r=0.9996)",
+    "'No internet service' in 6 add-on columns == InternetService 'No'",
+    "MultipleLines 'No phone service' == PhoneService 'No'"
+  ],
+  "leakage_warning": "ROC-AUC above ~0.90 on this dataset almost certainly indicates leakage",
+  "sklearn_version": "1.9.0"
+}
