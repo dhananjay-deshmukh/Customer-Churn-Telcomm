@@ -1,1 +1,1 @@
-Dataset Link : https://www.kaggle.com/datasets/yeanzc/telco-customer-churn-ibm-dataset
+Dataset: run the command `wget https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv`
