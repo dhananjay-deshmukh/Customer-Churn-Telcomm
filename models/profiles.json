@@ -1,0 +1,82 @@
+{
+  "algorithm": "kmeans",
+  "k": 4,
+  "features": [
+    "tenure",
+    "MonthlyCharges",
+    "n_addons",
+    "month_to_month",
+    "fiber",
+    "no_internet",
+    "electronic_check"
+  ],
+  "silhouette": 0.376,
+  "pca_variance_explained": [
+    0.428,
+    0.299
+  ],
+  "fitted_on": "training split (5,634 rows), random_state=42",
+  "sklearn_version": "1.9.1",
+  "profiles": {
+    "2": {
+      "name": "New fibre customers on monthly plans",
+      "risk": "High",
+      "churn_rate": 0.551,
+      "customers": 1702,
+      "share": 0.302,
+      "median_tenure": 16.0,
+      "median_monthly": 85.9,
+      "mean_addons": 1.88,
+      "pct_month_to_month": 0.981,
+      "pct_fiber": 1.0,
+      "pct_no_internet": 0.0,
+      "pct_electronic_check": 0.634,
+      "action": "Highest priority. Offer a discounted 1-year contract, an auto-pay incentive to move them off electronic check, and a proactive fibre service-quality check in the first months."
+    },
+    "1": {
+      "name": "New DSL customers on monthly plans",
+      "risk": "Medium",
+      "churn_rate": 0.285,
+      "customers": 1134,
+      "share": 0.201,
+      "median_tenure": 12.0,
+      "median_monthly": 50.2,
+      "mean_addons": 1.64,
+      "pct_month_to_month": 0.851,
+      "pct_fiber": 0.0,
+      "pct_no_internet": 0.0,
+      "pct_electronic_check": 0.368,
+      "action": "Medium priority. Offer a contract upgrade and a bundle with online security / tech support, which go with much lower churn in the EDA."
+    },
+    "3": {
+      "name": "Loyal long-term customers",
+      "risk": "Low",
+      "churn_rate": 0.093,
+      "customers": 1584,
+      "share": 0.281,
+      "median_tenure": 62.0,
+      "median_monthly": 87.1,
+      "mean_addons": 4.12,
+      "pct_month_to_month": 0.029,
+      "pct_fiber": 0.493,
+      "pct_no_internet": 0.0,
+      "pct_electronic_check": 0.192,
+      "action": "Low priority. Keep them happy with loyalty rewards and timely contract renewals; avoid spending retention budget here."
+    },
+    "0": {
+      "name": "Phone-only customers",
+      "risk": "Low",
+      "churn_rate": 0.072,
+      "customers": 1214,
+      "share": 0.215,
+      "median_tenure": 25.0,
+      "median_monthly": 20.15,
+      "mean_addons": 0.0,
+      "pct_month_to_month": 0.348,
+      "pct_fiber": 0.0,
+      "pct_no_internet": 1.0,
+      "pct_electronic_check": 0.075,
+      "action": "Low priority. Stable and low-paying; a light-touch internet bundle offer is optional."
+    }
+  }
+}
