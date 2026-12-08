@@ -1,0 +1,47 @@
+feature,importance
+cat__Contract_Month-to-month,0.299438535715604
+num__tenure,0.17679042119370347
+cat__InternetService_Fiber optic,0.10825828615552527
+cat__OnlineSecurity_No,0.09320290311858168
+num__TotalCharges,0.07375913260091761
+num__MonthlyCharges,0.06538393859125408
+cat__TechSupport_No,0.059174486791745896
+cat__PaymentMethod_Electronic check,0.05142149093354639
+cat__PaperlessBilling_Yes,0.009874121435288546
+cat__MultipleLines_No,0.009849407837154647
+cat__OnlineBackup_No,0.009558038481879427
+cat__Contract_Two year,0.008451342670254635
+cat__PaperlessBilling_No,0.007033172640913483
+cat__StreamingMovies_Yes,0.005366260129608706
+cat__SeniorCitizen_Yes,0.003334000662264215
+cat__StreamingTV_Yes,0.0029820501492764146
+cat__Contract_One year,0.002584483715976232
+cat__SeniorCitizen_No,0.001640496153224467
+cat__TechSupport_Yes,0.0015999431009715184
+cat__PaymentMethod_Mailed check,0.0015217289974112757
+cat__Dependents_No,0.0013511076877633444
+cat__Dependents_Yes,0.0012376505418831567
+cat__MultipleLines_Yes,0.0008073183642033802
+cat__PhoneService_Yes,0.0007715644069590437
+cat__gender_Female,0.0007575512117729556
+cat__OnlineSecurity_Yes,0.0005375365562182328
+cat__PhoneService_No,0.0005303292055038093
+cat__DeviceProtection_No,0.0005278325814398211
+cat__MultipleLines_No phone service,0.0004767247648091338
+cat__gender_Male,0.0004609691422945389
+cat__StreamingTV_No,0.0004208742596040406
+cat__PaymentMethod_Bank transfer (automatic),0.00039062377944189714
+cat__Partner_Yes,0.00014598554093268174
+cat__PaymentMethod_Credit card (automatic),0.00013836923909887216
+cat__StreamingMovies_No,0.00013411347696585713
+cat__Partner_No,8.72081660072187e-05
+cat__InternetService_No,0.0
+cat__OnlineSecurity_No internet service,0.0
+cat__TechSupport_No internet service,0.0
+cat__DeviceProtection_Yes,0.0
+cat__DeviceProtection_No internet service,0.0
+cat__OnlineBackup_Yes,0.0
+cat__OnlineBackup_No internet service,0.0
+cat__InternetService_DSL,0.0
+cat__StreamingMovies_No internet service,0.0
+cat__StreamingTV_No internet service,0.0
