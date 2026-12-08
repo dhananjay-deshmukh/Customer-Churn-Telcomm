@@ -1,0 +1,382 @@
+{
+    "model_name": "svm_poly",
+    "algorithm": "Support Vector Classifier",
+    "author": "Jeevana Srinivasan",
+    "created_at_utc": "2026-12-08T15:50:57.289921+00:00",
+    "model_path": "models/svm_poly.joblib",
+    "model_sha256": "5bfa8fdbdc022ebe92b515cc26d56266b1e9ceca964c4361b62fd8a8f6bca6cb",
+    "hyperparameters": {
+        "C": 0.5,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": "balanced",
+        "coef0": 0.5,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": 0.01,
+        "kernel": "poly",
+        "max_iter": -1,
+        "probability": true,
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+    },
+    "dataset": {
+        "filename": "Telco-Customer-Churn.csv",
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "total_samples": 7043,
+        "training_samples": 5634,
+        "reserved_test_samples": 1409,
+        "training_split_sha256": "9060d3bbb66e745579f58db91b13205e134e6c25f8eb866af8c61c08d8401115",
+        "test_size": 0.2,
+        "stratified": true,
+        "random_state": 42,
+        "target": "Churn",
+        "positive_class": 1,
+        "negative_class": 0,
+        "test_set_used_for_evaluation": false
+    },
+    "preprocessing": {
+        "numeric_features": [
+            "tenure",
+            "MonthlyCharges",
+            "TotalCharges"
+        ],
+        "categorical_features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+        ],
+        "input_feature_order": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+        ],
+        "original_feature_count": 19,
+        "encoded_feature_count": 46,
+        "numeric_transformer": "StandardScaler",
+        "categorical_transformer": {
+            "name": "OneHotEncoder",
+            "handle_unknown": "ignore",
+            "sparse_output": false
+        },
+        "encoded_feature_names": [
+            "num__tenure",
+            "num__MonthlyCharges",
+            "num__TotalCharges",
+            "cat__gender_Female",
+            "cat__gender_Male",
+            "cat__SeniorCitizen_No",
+            "cat__SeniorCitizen_Yes",
+            "cat__Partner_No",
+            "cat__Partner_Yes",
+            "cat__Dependents_No",
+            "cat__Dependents_Yes",
+            "cat__PhoneService_No",
+            "cat__PhoneService_Yes",
+            "cat__MultipleLines_No",
+            "cat__MultipleLines_No phone service",
+            "cat__MultipleLines_Yes",
+            "cat__InternetService_DSL",
+            "cat__InternetService_Fiber optic",
+            "cat__InternetService_No",
+            "cat__OnlineSecurity_No",
+            "cat__OnlineSecurity_No internet service",
+            "cat__OnlineSecurity_Yes",
+            "cat__OnlineBackup_No",
+            "cat__OnlineBackup_No internet service",
+            "cat__OnlineBackup_Yes",
+            "cat__DeviceProtection_No",
+            "cat__DeviceProtection_No internet service",
+            "cat__DeviceProtection_Yes",
+            "cat__TechSupport_No",
+            "cat__TechSupport_No internet service",
+            "cat__TechSupport_Yes",
+            "cat__StreamingTV_No",
+            "cat__StreamingTV_No internet service",
+            "cat__StreamingTV_Yes",
+            "cat__StreamingMovies_No",
+            "cat__StreamingMovies_No internet service",
+            "cat__StreamingMovies_Yes",
+            "cat__Contract_Month-to-month",
+            "cat__Contract_One year",
+            "cat__Contract_Two year",
+            "cat__PaperlessBilling_No",
+            "cat__PaperlessBilling_Yes",
+            "cat__PaymentMethod_Bank transfer (automatic)",
+            "cat__PaymentMethod_Credit card (automatic)",
+            "cat__PaymentMethod_Electronic check",
+            "cat__PaymentMethod_Mailed check"
+        ],
+        "pca": false,
+        "resampling": false
+    },
+    "cross_validation": {
+        "method": "StratifiedKFold",
+        "n_splits": 5,
+        "shuffle": true,
+        "random_state": 42,
+        "checksum": "84805272cdf36d38d59c9d41e90efe54f1b08ccd0db6fb4deefbabf4f77b05c7",
+        "primary_metric": "average_precision",
+        "metrics": {
+            "average_precision": {
+                "mean": 0.6601891209791342,
+                "std": 0.016792614024168966,
+                "fold_scores": [
+                    0.6401592060967305,
+                    0.6439715330043546,
+                    0.680747993137973,
+                    0.6780338860149339,
+                    0.6580329866416788
+                ],
+                "train_mean": 0.665086727718576
+            },
+            "roc_auc": {
+                "mean": 0.841833663631882,
+                "std": 0.010392220589497443,
+                "fold_scores": [
+                    0.8381763688947055,
+                    0.8283549836007302,
+                    0.8389882539220914,
+                    0.8601073627066065,
+                    0.8435413490352768
+                ],
+                "train_mean": 0.8459385702691138
+            },
+            "accuracy": {
+                "mean": 0.7312754432223117,
+                "std": 0.00973037359759673,
+                "fold_scores": [
+                    0.7453416149068323,
+                    0.7222715173025732,
+                    0.7187222715173026,
+                    0.7329192546583851,
+                    0.7371225577264654
+                ],
+                "train_mean": 0.7345582608459404
+            },
+            "precision": {
+                "mean": 0.4961933763809627,
+                "std": 0.011318507802850538,
+                "fold_scores": [
+                    0.5125523012552301,
+                    0.48523206751054854,
+                    0.482,
+                    0.4980769230769231,
+                    0.5031055900621118
+                ],
+                "train_mean": 0.5000971796915297
+            },
+            "recall": {
+                "mean": 0.8147157190635452,
+                "std": 0.031058693688946867,
+                "fold_scores": [
+                    0.8193979933110368,
+                    0.7692307692307693,
+                    0.8060200668896321,
+                    0.8662207357859532,
+                    0.8127090301003345
+                ],
+                "train_mean": 0.8204013377926422
+            },
+            "f1": {
+                "mean": 0.6165861589243551,
+                "std": 0.014925711713234379,
+                "fold_scores": [
+                    0.6306306306306306,
+                    0.5950840879689522,
+                    0.6032540675844806,
+                    0.6324786324786325,
+                    0.6214833759590793
+                ],
+                "train_mean": 0.6213261400340855
+            }
+        },
+        "mean_fit_time_seconds": 4.90338168144226
+    },
+    "probability_cv_metrics": {
+        "Probability PR-AUC": {
+            "mean": 0.6601396296349705,
+            "std": 0.0168492554707535,
+            "fold_scores": [
+                0.6400338235874162,
+                0.6439227920226483,
+                0.680835257409184,
+                0.6779992056870949,
+                0.6579070694685087
+            ]
+        },
+        "Probability ROC-AUC": {
+            "mean": 0.8418106341655942,
+            "std": 0.010383769015613184,
+            "fold_scores": [
+                0.8381723296657135,
+                0.8283368070702665,
+                0.8389599793191477,
+                0.8600669704166869,
+                0.843517084356157
+            ]
+        },
+        "Brier Score": {
+            "mean": 0.137620761663218,
+            "std": 0.004125115493232436,
+            "fold_scores": [
+                0.13841415376155392,
+                0.14389817070845023,
+                0.1381976135757503,
+                0.13101561377137028,
+                0.13657825649896532
+            ]
+        },
+        "Log Loss": {
+            "mean": 0.42533485244665004,
+            "std": 0.010115603258354406,
+            "fold_scores": [
+                0.42593171780111616,
+                0.4387381765485568,
+                0.42949592468714926,
+                0.40761154939083954,
+                0.4248968938055887
+            ]
+        }
+    },
+    "pooled_oof_metrics": {
+        "PR-AUC (Decision Score)": 0.6575687033577008,
+        "PR-AUC (Probability)": 0.6561206944420326,
+        "ROC-AUC (Probability)": 0.8408666724306924,
+        "Accuracy": 0.7312744053958111,
+        "Precision": 0.4961303462321792,
+        "Recall": 0.8147157190635451,
+        "F1": 0.6167088607594937,
+        "Brier Score": 0.13762094670140834,
+        "Log Loss": 0.4253349301815882
+    },
+    "prediction_policy": {
+        "classification": "predict",
+        "risk_probability": "predict_proba",
+        "positive_probability_column": 1,
+        "note": "SVC predict() and probability >= 0.5 may produce different classifications.",
+        "oof_threshold_comparison": [
+            {
+                "Prediction Method": "SVC predict()",
+                "Accuracy": 0.7312744053958111,
+                "Precision": 0.4961303462321792,
+                "Recall": 0.8147157190635451,
+                "F1": 0.6167088607594937,
+                "TN": 2902,
+                "FP": 1237,
+                "FN": 277,
+                "TP": 1218
+            },
+            {
+                "Prediction Method": "Probability >= 0.5",
+                "Accuracy": 0.8017394391196309,
+                "Precision": 0.641044776119403,
+                "Recall": 0.5745819397993311,
+                "F1": 0.6059964726631394,
+                "TN": 3658,
+                "FP": 481,
+                "FN": 636,
+                "TP": 859
+            }
+        ],
+        "differing_oof_predictions": 1115
+    },
+    "selection_rationale": [
+        "Candidate A achieved the highest numerical decision-score CV AP of approximately 0.6603.",
+        "Candidate B achieved approximately 0.6602 AP, a practically negligible difference from A.",
+        "Candidate B achieved better probability AP, Brier score and log loss than Candidate A.",
+        "Candidate B achieved higher accuracy, precision and F1, with a modest reduction in recall.",
+        "Candidate B reduced the AP generalization gap from approximately 0.0086 to 0.0049 compared with Candidate A.",
+        "Positive coef0 allows lower-order polynomial contributions, which improved AP in tested configurations.",
+        "Balanced class weighting consistently improved recall across matched comparisons.",
+        "All shortlisted uncapped outer CV fits converged.",
+        "Selected Polynomial SVM achieved stronger pooled probability AP, Brier score and log loss than selected Linear and RBF SVMs."
+    ],
+    "limitations": [
+        "CV folds were reused for hyperparameter selection.",
+        "OOF diagnostics are not independent test estimates.",
+        "Candidate B was selected using pragmatic secondary-metric trade-offs, not a predefined statistical equivalence test.",
+        "Candidate A remains the numerical winner by decision-score mean CV AP.",
+        "Statistical superiority over other SVM kernels has not been established.",
+        "Probability estimates remain imperfectly calibrated.",
+        "Selected Polynomial SVM has lower recall than selected Linear and RBF SVMs.",
+        "The reserved test set remains unused."
+    ],
+    "final_training": {
+        "fit_status": 0,
+        "fit_time_seconds": 14.089951707999717,
+        "iterations": [
+            3656
+        ],
+        "support_vectors_per_class": [
+            2330,
+            849
+        ],
+        "warnings": [
+            "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC)."
+        ]
+    },
+    "environment": {
+        "python": "3.13.18",
+        "scikit-learn": "1.6.1",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "scipy": "1.16.3",
+        "matplotlib": "3.10.0",
+        "seaborn": "0.13.2",
+        "joblib": "1.6.0"
+    },
+    "experimentation": {
+        "baseline_configurations": 1,
+        "initial_screening_configurations": 25,
+        "focused_refinement_configurations": 8,
+        "class_weight_ablation_configurations": 4,
+        "total_tuning_configurations": 37,
+        "probability_enabled_candidates": 5,
+        "total_outer_cv_fits": 215,
+        "screening_max_iter": 50000,
+        "final_max_iter": -1,
+        "screening_seconds": 334.5483296370003,
+        "refinement_seconds": 133.55749979199936,
+        "probability_evaluation_seconds": 166.38363040699915,
+        "numeric_ap_winner": {
+            "C": 1,
+            "degree": 2,
+            "gamma": 0.01,
+            "coef0": 1.0,
+            "class_weight": "balanced"
+        },
+        "selected_candidate": "Candidate_B"
+    }
+}

@@ -1,0 +1,295 @@
+{
+    "model_name": "svm_linear",
+    "algorithm": "Support Vector Classifier",
+    "author": "Jeevana Srinivasan",
+    "created_at_utc": "2026-12-08T13:56:51.303765+00:00",
+    "model_path": "models/svm_linear.joblib",
+    "model_sha256": "c3c5ef20acec2ccaa3aa31b99f14d218fe2ba4c45190ecba327bfa5d7dfafc00",
+    "hyperparameters": {
+        "C": 0.01,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": "balanced",
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "linear",
+        "max_iter": -1,
+        "probability": true,
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+    },
+    "dataset": {
+        "filename": "Telco-Customer-Churn.csv",
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "total_samples": 7043,
+        "training_samples": 5634,
+        "reserved_test_samples": 1409,
+        "training_split_sha256": "9060d3bbb66e745579f58db91b13205e134e6c25f8eb866af8c61c08d8401115",
+        "test_size": 0.2,
+        "stratified": true,
+        "random_state": 42,
+        "target": "Churn",
+        "positive_class": 1,
+        "negative_class": 0,
+        "test_set_used_for_evaluation": false
+    },
+    "preprocessing": {
+        "numeric_features": [
+            "tenure",
+            "MonthlyCharges",
+            "TotalCharges"
+        ],
+        "categorical_features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+        ],
+        "input_feature_order": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+        ],
+        "original_feature_count": 19,
+        "encoded_feature_count": 46,
+        "numeric_transformer": "StandardScaler",
+        "categorical_transformer": {
+            "name": "OneHotEncoder",
+            "handle_unknown": "ignore",
+            "sparse_output": false
+        },
+        "encoded_feature_names": [
+            "num__tenure",
+            "num__MonthlyCharges",
+            "num__TotalCharges",
+            "cat__gender_Female",
+            "cat__gender_Male",
+            "cat__SeniorCitizen_No",
+            "cat__SeniorCitizen_Yes",
+            "cat__Partner_No",
+            "cat__Partner_Yes",
+            "cat__Dependents_No",
+            "cat__Dependents_Yes",
+            "cat__PhoneService_No",
+            "cat__PhoneService_Yes",
+            "cat__MultipleLines_No",
+            "cat__MultipleLines_No phone service",
+            "cat__MultipleLines_Yes",
+            "cat__InternetService_DSL",
+            "cat__InternetService_Fiber optic",
+            "cat__InternetService_No",
+            "cat__OnlineSecurity_No",
+            "cat__OnlineSecurity_No internet service",
+            "cat__OnlineSecurity_Yes",
+            "cat__OnlineBackup_No",
+            "cat__OnlineBackup_No internet service",
+            "cat__OnlineBackup_Yes",
+            "cat__DeviceProtection_No",
+            "cat__DeviceProtection_No internet service",
+            "cat__DeviceProtection_Yes",
+            "cat__TechSupport_No",
+            "cat__TechSupport_No internet service",
+            "cat__TechSupport_Yes",
+            "cat__StreamingTV_No",
+            "cat__StreamingTV_No internet service",
+            "cat__StreamingTV_Yes",
+            "cat__StreamingMovies_No",
+            "cat__StreamingMovies_No internet service",
+            "cat__StreamingMovies_Yes",
+            "cat__Contract_Month-to-month",
+            "cat__Contract_One year",
+            "cat__Contract_Two year",
+            "cat__PaperlessBilling_No",
+            "cat__PaperlessBilling_Yes",
+            "cat__PaymentMethod_Bank transfer (automatic)",
+            "cat__PaymentMethod_Credit card (automatic)",
+            "cat__PaymentMethod_Electronic check",
+            "cat__PaymentMethod_Mailed check"
+        ],
+        "pca": false,
+        "resampling": false
+    },
+    "cross_validation": {
+        "method": "StratifiedKFold",
+        "n_splits": 5,
+        "shuffle": true,
+        "random_state": 42,
+        "checksum": "84805272cdf36d38d59c9d41e90efe54f1b08ccd0db6fb4deefbabf4f77b05c7",
+        "primary_metric": "average_precision",
+        "metrics": {
+            "average_precision": {
+                "mean": 0.6584304511048714,
+                "std": 0.0170001535294804,
+                "fold_scores": [
+                    0.6392146351162241,
+                    0.6411003409274715,
+                    0.6820291674649874,
+                    0.6731117128761077,
+                    0.6566963991395662
+                ],
+                "train_mean": 0.6598296171215845
+            },
+            "roc_auc": {
+                "mean": 0.8415831347273256,
+                "std": 0.009514754892355067,
+                "fold_scores": [
+                    0.83835005574136,
+                    0.8288598872247266,
+                    0.839448726027176,
+                    0.8581160228135654,
+                    0.8431409818297995
+                ],
+                "train_mean": 0.8438733690145964
+            },
+            "accuracy": {
+                "mean": 0.714945760526776,
+                "std": 0.007652971018628148,
+                "fold_scores": [
+                    0.7196095829636202,
+                    0.7240461401952085,
+                    0.7045252883762201,
+                    0.707187222715173,
+                    0.7193605683836589
+                ],
+                "train_mean": 0.7177408837952755
+            },
+            "precision": {
+                "mean": 0.4787488450319472,
+                "std": 0.007602847041774542,
+                "fold_scores": [
+                    0.4832347140039448,
+                    0.48770491803278687,
+                    0.4678030303030303,
+                    0.47176684881602915,
+                    0.4832347140039448
+                ],
+                "train_mean": 0.48183032455055913
+            },
+            "recall": {
+                "mean": 0.825418060200669,
+                "std": 0.02282103292204946,
+                "fold_scores": [
+                    0.8193979933110368,
+                    0.7959866220735786,
+                    0.8260869565217391,
+                    0.8662207357859532,
+                    0.8193979933110368
+                ],
+                "train_mean": 0.830267558528428
+            },
+            "f1": {
+                "mean": 0.6057796389531467,
+                "std": 0.004629753585019866,
+                "fold_scores": [
+                    0.607940446650124,
+                    0.6048284625158831,
+                    0.5973397823458283,
+                    0.6108490566037735,
+                    0.607940446650124
+                ],
+                "train_mean": 0.6096823533919361
+            }
+        },
+        "mean_fit_time_seconds": 5.050588226318359
+    },
+    "probability_cv_metrics": {
+        "Probability PR-AUC": {
+            "mean": 0.6583988045640058,
+            "std": 0.017069362416629687
+        },
+        "Probability ROC-AUC": {
+            "mean": 0.8415726229635571,
+            "std": 0.009493795120010619
+        },
+        "Brier Score": {
+            "mean": 0.13976692312681965,
+            "std": 0.0028033909703855868
+        }
+    },
+    "pooled_oof_metrics": {
+        "PR-AUC (Decision Score)": 0.6533101085332262,
+        "PR-AUC (Probability)": 0.6505165607878958,
+        "ROC-AUC (Probability)": 0.840201493098118,
+        "Accuracy": 0.7149449769258076,
+        "Precision": 0.4784800310197751,
+        "Recall": 0.8254180602006689,
+        "F1": 0.6057928325969563,
+        "Brier Score": 0.13976699588475774,
+        "Log Loss": 0.4297690028488146
+    },
+    "prediction_policy": {
+        "classification": "predict",
+        "risk_probability": "predict_proba",
+        "positive_probability_column": 1,
+        "note": "SVC predict() and probability >= 0.5 may produce different classifications."
+    },
+    "selection_rationale": [
+        "Highest mean AP among probability-enabled candidates.",
+        "Comparable AP to C=50 balanced at much lower fit cost.",
+        "High recall is desirable for customer retention.",
+        "Unweighted SVC has higher accuracy but lower recall.",
+        "All selected candidate CV folds converged."
+    ],
+    "limitations": [
+        "CV folds were reused for hyperparameter selection.",
+        "OOF diagnostics are not independent test estimates.",
+        "Predicted probabilities are imperfectly calibrated.",
+        "The highest-AP initial grid candidate C=50 was not re-evaluated with probability=True due to fit cost."
+    ],
+    "final_training": {
+        "fit_status": 0,
+        "fit_time_seconds": 12.617500472000756,
+        "iterations": [
+            3865
+        ],
+        "support_vectors_per_class": [
+            2282,
+            831
+        ],
+        "warnings": [
+            "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC)."
+        ]
+    },
+    "environment": {
+        "python": "3.13.18",
+        "scikit-learn": "1.6.1",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "scipy": "1.16.3",
+        "matplotlib": "3.10.0",
+        "seaborn": "0.13.2",
+        "joblib": "1.6.0"
+    }
+}
