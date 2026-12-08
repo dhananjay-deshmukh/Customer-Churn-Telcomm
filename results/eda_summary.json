@@ -161,5 +161,5 @@
     "MultipleLines 'No phone service' == PhoneService 'No'"
   ],
   "leakage_warning": "ROC-AUC above ~0.90 on this dataset almost certainly indicates leakage",
-  "sklearn_version": "1.9.0"
+  "sklearn_version": "1.9.1"
 }

@@ -1,0 +1,40 @@
+{
+    "model": "Random Forest V3",
+    "best_params": {
+        "n_estimators": 700,
+        "min_samples_split": 25,
+        "min_samples_leaf": 3,
+        "max_samples": 0.6,
+        "max_features": 0.8,
+        "max_depth": 6,
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 1
+    },
+    "cv_metrics": {
+        "average_precision": {
+            "mean": 0.667286088320067,
+            "std": 0.02126468811673198
+        },
+        "roc_auc": {
+            "mean": 0.8480722699046611,
+            "std": 0.010773473443852832
+        },
+        "accuracy": {
+            "mean": 0.8024513751751376,
+            "std": 0.011599899632927109
+        },
+        "precision": {
+            "mean": 0.6698640743085342,
+            "std": 0.03363997915120861
+        },
+        "recall": {
+            "mean": 0.5063545150501672,
+            "std": 0.015486069435170858
+        },
+        "f1": {
+            "mean": 0.5765017959932882,
+            "std": 0.02000843382113997
+        }
+    }
+}

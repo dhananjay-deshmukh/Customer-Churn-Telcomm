@@ -8,6 +8,7 @@
 - L2 leaf regularization: 9
 - Random strength: 0.5
 - Loss function: Logloss
+- Hyperparameter selection criterion: mean CV accuracy (not PR-AUC)
 
 ## 5-Fold Cross-Validation Results
 

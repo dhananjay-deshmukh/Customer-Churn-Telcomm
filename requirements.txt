@@ -1,0 +1,19 @@
+# Core data science
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# Visualization and EDA
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1
+
+# Machine learning models
+xgboost==3.4.1
+catboost==1.2.10
+lightgbm==4.7.0
+
+# Imbalanced data experiments
+imbalanced-learn==0.14.2

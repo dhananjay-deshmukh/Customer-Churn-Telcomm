@@ -11,7 +11,7 @@ This notebook is the **single reference for the dataset**. If you are an AI assi
 
 1. Every finding is written out in Markdown **with its number**, so you do not need to see the plots.
 2. The numbers come from running this notebook on the full 7,043-row file. If a re-run gives different numbers, the data file is a different version: check the row count.
-3. **Section 10 (Shared modelling contract)** defines the cleaning, the train/test split, the CV scheme, the primary metric and the preprocessor that **every model must use**. Do not invent a different split or encoding: the scores must be comparable across teammates, and the Streamlit app loads every model the same way.
+3. **Section 10 (Shared modelling contract)** defines the cleaning, the train/test split, the CV scheme, the primary metric and the preprocessor that **every model must use**. Do not invent a different split or encoding: the scores must be comparable across teammates, and each model's inference preprocessing must follow its saved artifact requirements.
 4. **Section 9 (Implications by teammate)** says what this data means for each model family.
 5. A machine-readable summary is written to `results/eda_summary.json` at the end.
 
@@ -83,8 +83,8 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from scipy.stats import chi2_contingency, mannwhitneyu
 
-DATA_PATH = Path("../data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv")
-RESULTS_DIR = Path("../results")
+DATA_PATH = Path("Telco-Customer-Churn.csv")
+RESULTS_DIR = Path("results")
 RANDOM_STATE = 42
 
 sns.set_theme(style="whitegrid", context="notebook")
@@ -308,7 +308,7 @@ max      72.00          118.75       8684.80
 
 **Result:** 7,043 rows × 20 columns (19 features + target), no missing values.
 
-`SeniorCitizen` is mapped to "No"/"Yes" so that all 16 categorical columns go through the same one-hot encoder. The Streamlit app must send it as "No"/"Yes" too.
+`SeniorCitizen` is mapped to "No"/"Yes" so that all 16 categorical columns go through the same one-hot encoder. This representation must also be preserved when preparing inference inputs.
 
 ## 5. Target distribution and class imbalance
 
@@ -664,23 +664,26 @@ These interactions are why tree models and the MLP may add a little over linear 
 - For the MLP, keep it small (1–2 hidden layers, 16–32 units) with `early_stopping=True`. With 5,634 training rows, larger nets just overfit.
 - **PCA experiment:** the one-hot columns are many and redundant, so PCA (95% variance) may shrink the input without losing much signal. Report whether it helps SVC.
 
-**Dhananjay – Retention profiler (K-Means / GMM) and Streamlit**
+**Dhananjay – Retention profiler (K-Means / GMM) and project integration**
 - Natural profiles visible in this EDA: (a) **new month-to-month fibre customers on high bills**, (b) **customers with no protective add-ons paying by electronic check**, (c) **low-engagement customers with few services**. Clustering should confirm or refine these.
 - K-Means on one-hot data uses Euclidean distance, which treats all dummies equally. Cluster on the scaled numeric columns plus a few key binary flags, or on PCA components, and justify the choice.
 - The app form needs **19 inputs**, with categories exactly as listed in the data dictionary (`SeniorCitizen` as "No"/"Yes").
 
 ## 10. Shared modelling contract
 
-**Every teammate uses exactly this split, CV, metric and preprocessor.** This code is what `src/data_prep.py` contains. Import it from there in your own notebook; it is repeated here so the notebook is self-contained.
+**Every teammate must use the same train/test split, cross-validation strategy, and evaluation metrics.** The shared definitions are in `src/data_prep.py`; import them rather than creating separate splits or preprocessing logic.
 
 | Item | Value |
 |---|---|
-| Test set | 20% stratified hold-out, `random_state=42` → **5,634 train / 1,409 test**. Do not touch the test set until the final model is locked. |
+| Test set | 20% stratified hold-out, `random_state=42` → **5,634 train / 1,409 test**. Keep the test set untouched until final model selection is complete. |
 | Model selection | 5-fold `StratifiedKFold(shuffle=True, random_state=42)` on the training set only |
-| Primary metric | PR-AUC (`average_precision`). Also log ROC-AUC, accuracy, precision, recall, F1. |
-| Preprocessing | `StandardScaler` on 3 numeric columns, `OneHotEncoder(handle_unknown="ignore")` on 16 categorical columns, inside a `Pipeline` |
-| Imbalance | `class_weight="balanced"` where supported; no resampling |
-| Saving | Whole `Pipeline` with `joblib` → `models/<model_name>.joblib` + `models/<model_name>.json` |
+| Primary metric | PR-AUC (`average_precision`). Also report ROC-AUC, accuracy, precision, recall, and F1. |
+| Standard preprocessing | For sklearn pipeline models: `StandardScaler` on 3 numeric columns and `OneHotEncoder(handle_unknown="ignore")` on 16 categorical columns, fitted inside the pipeline. |
+| Native categorical models | CatBoost and LightGBM may use their native categorical handling. Their input preparation and saved artifact formats are model-specific and must be documented with the model. |
+| Imbalance | Use `class_weight="balanced"` or an equivalent supported weighting strategy where appropriate; document any resampling or weighting experiments. |
+| Saving | Save the complete inference artifact and metadata. Sklearn pipelines may use `joblib`; CatBoost may use its native `.cbm` format. Document required input columns and preprocessing for every artifact. |
+
+The shared split, CV, and scoring definitions remain the same even when a model uses a different preprocessing strategy. Do not fit preprocessing on the held-out test set.
 
 ```python
 import sklearn
@@ -740,7 +743,7 @@ print(scores["test_average_precision"].mean())
 
 ## 11. Machine-readable summary
 
-Written to `results/eda_summary.json` for AI assistants and the Streamlit app (e.g. the category lists for the input form).
+Written to `results/eda_summary.json` for reproducibility and reference (including dataset and category information).
 
 ```python
 eda_summary = {

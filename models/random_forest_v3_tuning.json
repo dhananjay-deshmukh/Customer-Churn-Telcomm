@@ -1,0 +1,12 @@
+{
+    "best_params": {
+        "classifier__n_estimators": 700,
+        "classifier__min_samples_split": 25,
+        "classifier__min_samples_leaf": 3,
+        "classifier__max_samples": 0.6,
+        "classifier__max_features": 0.8,
+        "classifier__max_depth": 6,
+        "classifier__class_weight": null
+    },
+    "best_cv_pr_auc": 0.667286088320067
+}

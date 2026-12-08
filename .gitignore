@@ -1,4 +1,17 @@
+# Python environment
 .venv/
+venv/
+
+# Python cache
 __pycache__/
 *.py[cod]
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Local experimental datasets
+data/external/
+
+# Temporary files
+*.log
+.DS_Store

@@ -1,0 +1,40 @@
+{
+    "model": "LightGBM",
+    "best_params": {
+        "subsample": 1.0,
+        "reg_lambda": 9,
+        "reg_alpha": 0.5,
+        "num_leaves": 10,
+        "n_estimators": 300,
+        "min_child_samples": 40,
+        "max_depth": 4,
+        "learning_rate": 0.02,
+        "colsample_bytree": 0.7
+    },
+    "cv_metrics": {
+        "average_precision": {
+            "mean": 0.6704594307924735,
+            "std": 0.019570365338426626
+        },
+        "roc_auc": {
+            "mean": 0.8502310878560928,
+            "std": 0.01089762771222568
+        },
+        "accuracy": {
+            "mean": 0.8067114157424495,
+            "std": 0.01014663745540997
+        },
+        "precision": {
+            "mean": 0.6716486182919528,
+            "std": 0.025117397467721483
+        },
+        "recall": {
+            "mean": 0.5317725752508362,
+            "std": 0.026588102895453884
+        },
+        "f1": {
+            "mean": 0.593325903197582,
+            "std": 0.02358348304172224
+        }
+    }
+}
