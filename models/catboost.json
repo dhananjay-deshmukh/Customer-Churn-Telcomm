@@ -1,0 +1,36 @@
+{
+    "model": "CatBoost Tuned",
+    "best_params": {
+        "iterations": 400,
+        "learning_rate": 0.02,
+        "depth": 5,
+        "l2_leaf_reg": 9,
+        "random_strength": 0.5
+    },
+    "cv_metrics": {
+        "average_precision": {
+            "mean": 0.6698,
+            "std": 0.0228
+        },
+        "roc_auc": {
+            "mean": 0.8495,
+            "std": 0.0112
+        },
+        "accuracy": {
+            "mean": 0.8076,
+            "std": 0.0132
+        },
+        "precision": {
+            "mean": 0.6738,
+            "std": 0.0344
+        },
+        "recall": {
+            "mean": 0.5344,
+            "std": 0.0252
+        },
+        "f1": {
+            "mean": 0.5958,
+            "std": 0.0266
+        }
+    }
+}
