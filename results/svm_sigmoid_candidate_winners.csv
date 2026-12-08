@@ -1,0 +1,11 @@
+Metric,Preferred Direction,Best Balanced Candidate,Value
+CV average_precision Mean,max,Candidate_A,0.6602600268976657
+Probability AP Mean,max,Candidate_A,0.6602197622934569
+Probability ROC-AUC Mean,max,Candidate_A,0.8423418430852434
+CV accuracy Mean,max,Candidate_D,0.7364235832567639
+CV f1 Mean,max,Candidate_D,0.6210307163901472
+CV recall Mean,max,Candidate_A,0.8187290969899665
+Brier Score Mean,min,Candidate_D,0.1370469123091001
+Log Loss Mean,min,Candidate_D,0.4234402019804069
+PR-AUC Gap,min,Candidate_D,0.0012741597744564404
+Mean Fit Time (s),min,Candidate_B,7.705841541290283

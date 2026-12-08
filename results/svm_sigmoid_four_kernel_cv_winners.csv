@@ -1,0 +1,10 @@
+Metric,Preferred Direction,Numerical Winner,Value
+average_precision Mean,max,Polynomial SVM,0.6601891209791342
+average_precision Std,min,RBF SVM,0.016137523538174322
+roc_auc Mean,max,RBF SVM,0.842408164099407
+accuracy Mean,max,Polynomial SVM,0.7312754432223117
+precision Mean,max,Polynomial SVM,0.4961933763809627
+recall Mean,max,RBF SVM,0.8334448160535117
+f1 Mean,max,Polynomial SVM,0.6165861589243551
+AP Gap,min,Linear SVM,0.0013991660167130826
+Mean Fit Time (s),min,Polynomial SVM,4.90338168144226

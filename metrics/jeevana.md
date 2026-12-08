@@ -556,3 +556,514 @@ statistical superiority.
 
 ---
 
+
+## 4. Sigmoid SVM
+
+### Selected Hyperparameters
+
+| Parameter | Value |
+| --- | --- |
+| kernel | sigmoid |
+| C | 1.0000 |
+| gamma | 0.0100 |
+| coef0 | -0.7500 |
+| class_weight | balanced |
+| probability | True |
+| random_state | 42 |
+| max_iter | -1 |
+
+
+### Hyperparameter Experimentation
+
+| Experiment | Configurations | Outer CV Fits |
+|---|---:|---:|
+| Baseline | 1 | 5 |
+| Regularization and scaling (new) | 15 | 75 |
+| Kernel offset | 16 | 80 |
+| Focused refinement | 8 | 40 |
+| Class-weight ablation | 4 | 20 |
+| Probability-enabled verification | 5 | 25 |
+
+- Unique configurations before probability verification: 44
+- New tuning configurations excluding baseline: 43
+- Total outer CV fits: 245
+- Screening max_iter: 50000
+- Final max_iter: -1
+- All screening configurations converged.
+- All probability-enabled configurations converged.
+
+### Baseline Results
+
+| Metric | Validation Mean | Validation Std | Training Mean | Generalization Gap |
+| --- | --- | --- | --- | --- |
+| average_precision | 0.5299 | 0.0229 | 0.5263 | -0.0035 |
+| roc_auc | 0.7124 | 0.0155 | 0.7114 | -0.0010 |
+| accuracy | 0.6631 | 0.0063 | 0.6608 | -0.0024 |
+| precision | 0.4151 | 0.0058 | 0.4122 | -0.0029 |
+| recall | 0.6582 | 0.0207 | 0.6537 | -0.0045 |
+| f1 | 0.5090 | 0.0073 | 0.5056 | -0.0034 |
+
+
+### Complete Hyperparameter Screening and Refinement
+
+| Rank | C | gamma | coef0 | Class Weight | PR-AUC Mean | PR-AUC Std | ROC-AUC | Accuracy | Precision | Recall | F1 | Train PR-AUC | PR-AUC Gap | Fit Time (s) | Converged | Experiment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1.0000 | 0.02 | -1.0000 | balanced | 0.6603 | 0.0162 | 0.8424 | 0.7185 | 0.4823 | 0.8187 | 0.6068 | 0.6680 | 0.0077 | 2.7704 | True | Focused Fine-Tuning |
+| 2 | 1.0000 | 0.01 | -0.7500 | balanced | 0.6601 | 0.0168 | 0.8420 | 0.7254 | 0.4898 | 0.8181 | 0.6125 | 0.6625 | 0.0025 | 2.2446 | True | Focused Fine-Tuning |
+| 3 | 2.0000 | 0.01 | -1.0000 | balanced | 0.6599 | 0.0161 | 0.8422 | 0.7196 | 0.4835 | 0.8207 | 0.6083 | 0.6647 | 0.0048 | 3.2834 | True | Focused Fine-Tuning |
+| 4 | 1.0000 | 0.01 | -1.0000 | balanced | 0.6593 | 0.0166 | 0.8418 | 0.7322 | 0.4973 | 0.8167 | 0.6180 | 0.6618 | 0.0026 | 2.8683 | True | Kernel Offset |
+| 5 | 1.0000 | 0.01 | -0.5000 | balanced | 0.6592 | 0.0163 | 0.8419 | 0.7204 | 0.4844 | 0.8201 | 0.6088 | 0.6622 | 0.0030 | 2.2616 | True | Kernel Offset |
+| 6 | 2.0000 | 0.005 | -0.5000 | balanced | 0.6589 | 0.0167 | 0.8418 | 0.7201 | 0.4840 | 0.8214 | 0.6089 | 0.6612 | 0.0023 | 2.2436 | True | Focused Fine-Tuning |
+| 7 | 10.0000 | 0.001 | 0.0000 | balanced | 0.6583 | 0.0170 | 0.8416 | 0.7151 | 0.4789 | 0.8254 | 0.6059 | 0.6598 | 0.0015 | 2.1506 | True | Regularization and Scaling |
+| 8 | 10.0000 | 0.001 | -0.5000 | balanced | 0.6581 | 0.0165 | 0.8416 | 0.7199 | 0.4838 | 0.8221 | 0.6090 | 0.6598 | 0.0017 | 2.2392 | True | Kernel Offset |
+| 9 | 0.5000 | 0.01 | -1.0000 | balanced | 0.6577 | 0.0152 | 0.8410 | 0.7362 | 0.5020 | 0.8114 | 0.6201 | 0.6598 | 0.0021 | 3.3335 | True | Focused Fine-Tuning |
+| 10 | 1.0000 | 0.01 | -1.5000 | balanced | 0.6577 | 0.0154 | 0.8408 | 0.7355 | 0.5012 | 0.8120 | 0.6197 | 0.6596 | 0.0019 | 2.5699 | True | Focused Fine-Tuning |
+| 11 | 10.0000 | 0.001 | 0.5000 | balanced | 0.6576 | 0.0172 | 0.8414 | 0.7204 | 0.4844 | 0.8221 | 0.6094 | 0.6590 | 0.0014 | 2.2385 | True | Kernel Offset |
+| 12 | 10.0000 | 0.001 | -1.0000 | balanced | 0.6575 | 0.0163 | 0.8412 | 0.7331 | 0.4984 | 0.8194 | 0.6196 | 0.6591 | 0.0016 | 2.4083 | True | Kernel Offset |
+| 13 | 1.0000 | 0.005 | -1.0000 | balanced | 0.6575 | 0.0154 | 0.8409 | 0.7364 | 0.5022 | 0.8140 | 0.6210 | 0.6588 | 0.0013 | 2.9730 | True | Focused Fine-Tuning |
+| 14 | 1.0000 | 0.01 | 0.0000 | balanced | 0.6574 | 0.0172 | 0.8414 | 0.7146 | 0.4784 | 0.8261 | 0.6057 | 0.6582 | 0.0008 | 2.2156 | True | Regularization and Scaling |
+| 15 | 10.0000 | 0.001 | 1.0000 | balanced | 0.6571 | 0.0165 | 0.8411 | 0.7331 | 0.4984 | 0.8187 | 0.6194 | 0.6585 | 0.0015 | 2.8197 | True | Kernel Offset |
+| 16 | 0.1000 | 0.01 | 0.0000 | balanced | 0.6550 | 0.0147 | 0.8396 | 0.7331 | 0.4983 | 0.8154 | 0.6184 | 0.6549 | -0.0001 | 2.3279 | True | Regularization and Scaling |
+| 17 | 10.0000 | 0.0001 | 0.0000 | balanced | 0.6550 | 0.0145 | 0.8396 | 0.7330 | 0.4983 | 0.8154 | 0.6184 | 0.6551 | 0.0001 | 2.2217 | True | Regularization and Scaling |
+| 18 | 1.0000 | 0.001 | 0.0000 | balanced | 0.6550 | 0.0144 | 0.8396 | 0.7330 | 0.4983 | 0.8154 | 0.6184 | 0.6551 | 0.0001 | 2.8838 | True | Regularization and Scaling |
+| 19 | 1.0000 | 0.01 | -1.0000 | None | 0.6546 | 0.0144 | 0.8378 | 0.8012 | 0.6664 | 0.5037 | 0.5733 | 0.6576 | 0.0030 | 1.8221 | True | Class-Weight Ablation |
+| 20 | 1.0000 | 0.01 | -2.0000 | balanced | 0.6545 | 0.0136 | 0.8388 | 0.7334 | 0.4988 | 0.8161 | 0.6190 | 0.6545 | -0.0000 | 3.2471 | True | Focused Fine-Tuning |
+| 21 | 1.0000 | 0.01 | -0.5000 | None | 0.6543 | 0.0149 | 0.8377 | 0.8014 | 0.6612 | 0.5177 | 0.5803 | 0.6577 | 0.0034 | 1.5030 | True | Class-Weight Ablation |
+| 22 | 1.0000 | 0.001 | 0.5000 | balanced | 0.6542 | 0.0139 | 0.8392 | 0.7300 | 0.4949 | 0.8181 | 0.6166 | 0.6534 | -0.0008 | 2.5920 | True | Kernel Offset |
+| 23 | 1.0000 | 0.001 | -0.5000 | balanced | 0.6542 | 0.0141 | 0.8392 | 0.7302 | 0.4951 | 0.8174 | 0.6165 | 0.6536 | -0.0006 | 2.3560 | True | Kernel Offset |
+| 24 | 10.0000 | 0.001 | 0.0000 | None | 0.6532 | 0.0158 | 0.8372 | 0.7998 | 0.6518 | 0.5291 | 0.5837 | 0.6552 | 0.0020 | 1.5283 | True | Class-Weight Ablation |
+| 25 | 10.0000 | 0.001 | -1.0000 | None | 0.6530 | 0.0153 | 0.8376 | 0.8019 | 0.6638 | 0.5151 | 0.5796 | 0.6552 | 0.0021 | 1.7556 | True | Class-Weight Ablation |
+| 26 | 1.0000 | 0.01 | 1.0000 | balanced | 0.6530 | 0.0177 | 0.8396 | 0.7311 | 0.4961 | 0.8161 | 0.6169 | 0.6530 | 0.0000 | 2.8653 | True | Kernel Offset |
+| 27 | 10.0000 | 0.01 | -1.0000 | balanced | 0.6529 | 0.0156 | 0.8419 | 0.7084 | 0.4722 | 0.8308 | 0.6019 | 0.6670 | 0.0141 | 2.4614 | True | Kernel Offset |
+| 28 | 1.0000 | 0.001 | -1.0000 | balanced | 0.6506 | 0.0132 | 0.8373 | 0.7268 | 0.4913 | 0.8147 | 0.6128 | 0.6501 | -0.0005 | 3.2410 | True | Kernel Offset |
+| 29 | 1.0000 | 0.001 | 1.0000 | balanced | 0.6505 | 0.0132 | 0.8372 | 0.7259 | 0.4903 | 0.8154 | 0.6122 | 0.6500 | -0.0005 | 3.1727 | True | Kernel Offset |
+| 30 | 1.0000 | 0.01 | 0.5000 | balanced | 0.6496 | 0.0197 | 0.8385 | 0.7219 | 0.4859 | 0.8207 | 0.6102 | 0.6498 | 0.0002 | 2.6002 | True | Kernel Offset |
+| 31 | 10.0000 | 0.01 | -0.5000 | balanced | 0.6493 | 0.0151 | 0.8416 | 0.7070 | 0.4709 | 0.8341 | 0.6018 | 0.6619 | 0.0126 | 2.2672 | True | Kernel Offset |
+| 32 | 0.0100 | scale | 0.0000 | balanced | 0.6492 | 0.0138 | 0.8403 | 0.7176 | 0.4817 | 0.8415 | 0.6126 | 0.6489 | -0.0003 | 3.1231 | True | Regularization and Scaling |
+| 33 | 0.0100 | 0.0001 | 0.0000 | balanced | 0.6428 | 0.0125 | 0.8338 | 0.7346 | 0.0000 | 0.0000 | 0.0000 | 0.6422 | -0.0006 | 4.5933 | True | Regularization and Scaling |
+| 34 | 0.1000 | 0.0001 | 0.0000 | balanced | 0.6428 | 0.0125 | 0.8338 | 0.3591 | 0.2122 | 0.8000 | 0.3355 | 0.6422 | -0.0006 | 3.4824 | True | Regularization and Scaling |
+| 35 | 0.0100 | 0.001 | 0.0000 | balanced | 0.6428 | 0.0125 | 0.8338 | 0.7346 | 0.0000 | 0.0000 | 0.0000 | 0.6422 | -0.0006 | 5.1850 | True | Regularization and Scaling |
+| 36 | 0.0100 | 0.01 | 0.0000 | balanced | 0.6427 | 0.0124 | 0.8338 | 0.6757 | 0.4430 | 0.8602 | 0.5847 | 0.6420 | -0.0007 | 3.5811 | True | Regularization and Scaling |
+| 37 | 1.0000 | 0.0001 | 0.0000 | balanced | 0.6426 | 0.0126 | 0.8337 | 0.6771 | 0.4439 | 0.8555 | 0.5844 | 0.6420 | -0.0006 | 3.4500 | True | Regularization and Scaling |
+| 38 | 0.1000 | 0.001 | 0.0000 | balanced | 0.6425 | 0.0126 | 0.8337 | 0.6771 | 0.4439 | 0.8555 | 0.5844 | 0.6420 | -0.0006 | 3.4531 | True | Regularization and Scaling |
+| 39 | 10.0000 | 0.01 | 0.0000 | balanced | 0.6323 | 0.0239 | 0.8351 | 0.7148 | 0.4786 | 0.8261 | 0.6058 | 0.6252 | -0.0071 | 2.4143 | True | Regularization and Scaling |
+| 40 | 0.1000 | scale | 0.0000 | balanced | 0.5576 | 0.0305 | 0.7552 | 0.7141 | 0.4727 | 0.6716 | 0.5547 | 0.5568 | -0.0008 | 2.6208 | True | Regularization and Scaling |
+| 41 | 1.0000 | scale | 0.0000 | balanced | 0.5299 | 0.0229 | 0.7124 | 0.6631 | 0.4151 | 0.6582 | 0.5090 | 0.5263 | -0.0035 | 1.3033 | True | Regularization and Scaling |
+| 42 | 10.0000 | scale | 0.0000 | balanced | 0.5269 | 0.0236 | 0.7092 | 0.6537 | 0.4063 | 0.6609 | 0.5031 | 0.5232 | -0.0036 | 1.4118 | True | Regularization and Scaling |
+| 43 | 10.0000 | 0.01 | 1.0000 | balanced | 0.5214 | 0.0351 | 0.7615 | 0.7020 | 0.4600 | 0.7017 | 0.5554 | 0.5130 | -0.0084 | 2.1622 | True | Kernel Offset |
+| 44 | 10.0000 | 0.01 | 0.5000 | balanced | 0.5016 | 0.0347 | 0.7611 | 0.6968 | 0.4545 | 0.7057 | 0.5526 | 0.4937 | -0.0078 | 2.4188 | True | Kernel Offset |
+
+
+### Probability-Enabled Candidate Comparison
+
+| Candidate | C | gamma | coef0 | Class Weight | CV average_precision Mean | CV average_precision Std | CV accuracy Mean | CV recall Mean | CV f1 Mean | Probability AP Mean | Brier Score Mean | Log Loss Mean | PR-AUC Gap | Mean Fit Time (s) | Converged |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Candidate_A | 1.0000 | 0.0200 | -1.0000 | balanced | 0.6603 | 0.0162 | 0.7185 | 0.8187 | 0.6068 | 0.6602 | 0.1397 | 0.4301 | 0.0077 | 8.5677 | True |
+| Candidate_B | 1.0000 | 0.0100 | -0.7500 | balanced | 0.6601 | 0.0168 | 0.7254 | 0.8181 | 0.6125 | 0.6600 | 0.1380 | 0.4256 | 0.0025 | 7.7058 | True |
+| Candidate_C | 1.0000 | 0.0100 | -1.0000 | balanced | 0.6593 | 0.0166 | 0.7322 | 0.8167 | 0.6180 | 0.6593 | 0.1374 | 0.4244 | 0.0026 | 7.7910 | True |
+| Candidate_D | 1.0000 | 0.0050 | -1.0000 | balanced | 0.6575 | 0.0154 | 0.7364 | 0.8140 | 0.6210 | 0.6574 | 0.1370 | 0.4234 | 0.0013 | 8.4098 | True |
+| Candidate_E | 1.0000 | 0.0100 | -1.0000 | None | 0.6546 | 0.0144 | 0.8012 | 0.5037 | 0.5733 | 0.6546 | 0.1381 | 0.4276 | 0.0030 | 6.4004 | True |
+
+
+### Selected Model — Five-Fold Cross-Validation
+
+| Metric | Mean | Standard Deviation |
+|---|---:|---:|
+| average_precision | 0.6601 | 0.0168 |
+| roc_auc | 0.8420 | 0.0100 |
+| accuracy | 0.7254 | 0.0097 |
+| precision | 0.4898 | 0.0108 |
+| recall | 0.8181 | 0.0292 |
+| f1 | 0.6125 | 0.0124 |
+
+
+### Model Selection Rationale
+
+- Average Precision was the primary hyperparameter selection metric.
+- Candidate A achieved the highest numerical mean CV Average Precision.
+- Candidate B was selected as a pragmatic near-tie, with an absolute AP difference of 0.000183.
+- Candidate B improved accuracy, precision and F1 relative to Candidate A while retaining approximately the same recall.
+- Candidate B achieved a smaller observed training-validation AP gap.
+- Candidate B achieved lower Brier score and log loss than Candidate A.
+- Candidate B had the lowest observed mean probability-enabled fit time among the balanced shortlisted configurations.
+- Candidates C and D provided further secondary metric improvements but sacrificed more primary Average Precision.
+- Balanced class weighting was retained because it improved AP, recall and F1 across all four matched class-weight comparisons.
+- Probability estimation was enabled to support customer churn risk profiling.
+- Default SVC predict() was retained for binary classification because it identifies more churners than probability thresholding at 0.5.
+
+
+### Key Experimental Observations
+
+- Baseline AP was 0.5299.
+- Initial screening improved the best AP to 0.6593.
+- Focused refinement improved the best AP to 0.6603.
+- The selected Candidate B achieved AP of 0.6601.
+- Default gamma performed poorly at moderate and large C.
+- Smaller gamma values produced competitive configurations.
+- Similar C × gamma products produced nearly identical
+  results for several small-gamma zero-offset settings.
+- This is consistent with approximately linear kernel
+  behaviour, although approximation error was not measured.
+- Negative kernel offsets improved AP in several settings.
+- The best controlled offset was -0.75 at C=1, gamma=0.01.
+- Balanced weighting improved AP, recall and F1 in all
+  four matched class-weight comparisons.
+- Candidate A remained the numerical AP winner.
+- Candidate B provided a pragmatic near-tie with improved
+  secondary metrics and probability quality.
+- No formal statistical equivalence was established.
+
+### Class-Weight Ablation Results
+
+| C | gamma | coef0 | Metric | Balanced | Unweighted | Balanced Converged | Unweighted Converged | Difference (Balanced - Unweighted) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1.0000 | 0.0100 | -1.0000 | PR-AUC Mean | 0.6593 | 0.6546 | True | True | 0.0047 |
+| 1.0000 | 0.0100 | -1.0000 | ROC-AUC | 0.8418 | 0.8378 | True | True | 0.0040 |
+| 1.0000 | 0.0100 | -1.0000 | Accuracy | 0.7322 | 0.8012 | True | True | -0.0690 |
+| 1.0000 | 0.0100 | -1.0000 | Precision | 0.4973 | 0.6664 | True | True | -0.1692 |
+| 1.0000 | 0.0100 | -1.0000 | Recall | 0.8167 | 0.5037 | True | True | 0.3130 |
+| 1.0000 | 0.0100 | -1.0000 | F1 | 0.6180 | 0.5733 | True | True | 0.0447 |
+| 1.0000 | 0.0100 | -0.5000 | PR-AUC Mean | 0.6592 | 0.6543 | True | True | 0.0049 |
+| 1.0000 | 0.0100 | -0.5000 | ROC-AUC | 0.8419 | 0.8377 | True | True | 0.0042 |
+| 1.0000 | 0.0100 | -0.5000 | Accuracy | 0.7204 | 0.8014 | True | True | -0.0809 |
+| 1.0000 | 0.0100 | -0.5000 | Precision | 0.4844 | 0.6612 | True | True | -0.1768 |
+| 1.0000 | 0.0100 | -0.5000 | Recall | 0.8201 | 0.5177 | True | True | 0.3023 |
+| 1.0000 | 0.0100 | -0.5000 | F1 | 0.6088 | 0.5803 | True | True | 0.0285 |
+| 10.0000 | 0.0010 | 0.0000 | PR-AUC Mean | 0.6583 | 0.6532 | True | True | 0.0051 |
+| 10.0000 | 0.0010 | 0.0000 | ROC-AUC | 0.8416 | 0.8372 | True | True | 0.0044 |
+| 10.0000 | 0.0010 | 0.0000 | Accuracy | 0.7151 | 0.7998 | True | True | -0.0847 |
+| 10.0000 | 0.0010 | 0.0000 | Precision | 0.4789 | 0.6518 | True | True | -0.1729 |
+| 10.0000 | 0.0010 | 0.0000 | Recall | 0.8254 | 0.5291 | True | True | 0.2963 |
+| 10.0000 | 0.0010 | 0.0000 | F1 | 0.6059 | 0.5837 | True | True | 0.0223 |
+| 10.0000 | 0.0010 | -1.0000 | PR-AUC Mean | 0.6575 | 0.6530 | True | True | 0.0045 |
+| 10.0000 | 0.0010 | -1.0000 | ROC-AUC | 0.8412 | 0.8376 | True | True | 0.0036 |
+| 10.0000 | 0.0010 | -1.0000 | Accuracy | 0.7331 | 0.8019 | True | True | -0.0689 |
+| 10.0000 | 0.0010 | -1.0000 | Precision | 0.4984 | 0.6638 | True | True | -0.1654 |
+| 10.0000 | 0.0010 | -1.0000 | Recall | 0.8194 | 0.5151 | True | True | 0.3043 |
+| 10.0000 | 0.0010 | -1.0000 | F1 | 0.6196 | 0.5796 | True | True | 0.0399 |
+
+
+### Fold-Wise Probability Metrics
+
+| Fold | Probability PR-AUC | Probability ROC-AUC | Brier Score | Log Loss |
+| --- | --- | --- | --- | --- |
+| 1.0000 | 0.6400 | 0.8386 | 0.1386 | 0.4259 |
+| 2.0000 | 0.6437 | 0.8288 | 0.1436 | 0.4367 |
+| 3.0000 | 0.6818 | 0.8393 | 0.1387 | 0.4304 |
+| 4.0000 | 0.6763 | 0.8594 | 0.1319 | 0.4095 |
+| 5.0000 | 0.6582 | 0.8440 | 0.1370 | 0.4254 |
+
+
+### Pooled Out-of-Fold Metrics
+
+| Metric | Value |
+| --- | --- |
+| PR-AUC (Decision Score) | 0.6568 |
+| PR-AUC (Probability) | 0.6550 |
+| ROC-AUC (Probability) | 0.8410 |
+| Accuracy | 0.7254 |
+| Precision | 0.4896 |
+| Recall | 0.8181 |
+| F1 | 0.6126 |
+| Brier Score | 0.1380 |
+| Log Loss | 0.4256 |
+
+
+### Confusion Matrix
+
+| Actual / Predicted | No Churn | Churn |
+|---|---:|---:|
+| No Churn | 2864 | 1275 |
+| Churn | 272 | 1223 |
+
+### Prediction Policy Comparison
+
+| Prediction Method | Accuracy | Precision | Recall | F1 | TN | FP | FN | TP |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SVC predict() | 0.7254 | 0.4896 | 0.8181 | 0.6126 | 2864 | 1275 | 272 | 1223 |
+| Probability >= 0.5 | 0.8021 | 0.6420 | 0.5746 | 0.6064 | 3660 | 479 | 636 | 859 |
+
+
+- Default SVC predict() is retained for binary classification.
+- predict_proba()[:, 1] is used for estimated churn risk.
+- The two prediction policies differ on 1160 observations.
+- A probability threshold of 0.5 increases accuracy but
+  misses 364 additional churners.
+- The default classification rule is preferred for the
+  current recall-oriented retention profiling policy.
+
+### Final Training and Saved Model
+
+
+
+- Pipeline: models/svm_sigmoid.joblib
+- Metadata: models/svm_sigmoid.json
+- Training samples: 5634
+- Original features: 19
+- Encoded features: 46
+- Solver iterations: 3623
+- Support vectors: 3152
+- Support vectors per class: [2311, 841]
+- Fit status: 0
+- Final fit time: 19.72 seconds
+- Model size: 127,072 bytes
+- SHA-256: 90ab8041641b498131ac2c457fab8170a63e502e943db7afd39c64374a49b591
+- Serialization verification: PASSED
+
+### Experimental Artifacts
+
+- [svm_sigmoid_all_experiments.csv](../results/svm_sigmoid_all_experiments.csv)
+- [svm_sigmoid_all_folds.csv](../results/svm_sigmoid_all_folds.csv)
+- [svm_sigmoid_all_nonconverged.csv](../results/svm_sigmoid_all_nonconverged.csv)
+- [svm_sigmoid_baseline.csv](../results/svm_sigmoid_baseline.csv)
+- [svm_sigmoid_baseline_comparison.csv](../results/svm_sigmoid_baseline_comparison.csv)
+- [svm_sigmoid_baseline_folds.csv](../results/svm_sigmoid_baseline_folds.csv)
+- [svm_sigmoid_baseline_summary.csv](../results/svm_sigmoid_baseline_summary.csv)
+- [svm_sigmoid_c_analysis.csv](../results/svm_sigmoid_c_analysis.csv)
+- [svm_sigmoid_candidate_winners.csv](../results/svm_sigmoid_candidate_winners.csv)
+- [svm_sigmoid_coef0_analysis.csv](../results/svm_sigmoid_coef0_analysis.csv)
+- [svm_sigmoid_four_kernel_cv_comparison.csv](../results/svm_sigmoid_four_kernel_cv_comparison.csv)
+- [svm_sigmoid_four_kernel_cv_winners.csv](../results/svm_sigmoid_four_kernel_cv_winners.csv)
+- [svm_sigmoid_four_kernel_oof_comparison.csv](../results/svm_sigmoid_four_kernel_oof_comparison.csv)
+- [svm_sigmoid_four_kernel_oof_winners.csv](../results/svm_sigmoid_four_kernel_oof_winners.csv)
+- [svm_sigmoid_four_kernel_probability_ap.csv](../results/svm_sigmoid_four_kernel_probability_ap.csv)
+- [svm_sigmoid_gamma_accuracy_pivot.csv](../results/svm_sigmoid_gamma_accuracy_pivot.csv)
+- [svm_sigmoid_gamma_analysis.csv](../results/svm_sigmoid_gamma_analysis.csv)
+- [svm_sigmoid_gamma_ap_pivot.csv](../results/svm_sigmoid_gamma_ap_pivot.csv)
+- [svm_sigmoid_nonconverged.csv](../results/svm_sigmoid_nonconverged.csv)
+- [svm_sigmoid_offset_ap_pivot.csv](../results/svm_sigmoid_offset_ap_pivot.csv)
+- [svm_sigmoid_offset_gap_pivot.csv](../results/svm_sigmoid_offset_gap_pivot.csv)
+- [svm_sigmoid_oof_metrics.csv](../results/svm_sigmoid_oof_metrics.csv)
+- [svm_sigmoid_oof_predictions.csv](../results/svm_sigmoid_oof_predictions.csv)
+- [svm_sigmoid_probability_folds.csv](../results/svm_sigmoid_probability_folds.csv)
+- [svm_sigmoid_probability_metrics.csv](../results/svm_sigmoid_probability_metrics.csv)
+- [svm_sigmoid_probability_screening_comparison.csv](../results/svm_sigmoid_probability_screening_comparison.csv)
+- [svm_sigmoid_probability_summary.csv](../results/svm_sigmoid_probability_summary.csv)
+- [svm_sigmoid_refinement_folds.csv](../results/svm_sigmoid_refinement_folds.csv)
+- [svm_sigmoid_refinement_summary.csv](../results/svm_sigmoid_refinement_summary.csv)
+- [svm_sigmoid_screening_folds.csv](../results/svm_sigmoid_screening_folds.csv)
+- [svm_sigmoid_screening_summary.csv](../results/svm_sigmoid_screening_summary.csv)
+- [svm_sigmoid_shortlisted.csv](../results/svm_sigmoid_shortlisted.csv)
+- [svm_sigmoid_threshold_comparison.csv](../results/svm_sigmoid_threshold_comparison.csv)
+- [svm_sigmoid_weight_comparison.csv](../results/svm_sigmoid_weight_comparison.csv)
+- [svm_sigmoid_all_configurations.png](../results/figures/svm_sigmoid_all_configurations.png)
+- [svm_sigmoid_class_weight_analysis.png](../results/figures/svm_sigmoid_class_weight_analysis.png)
+- [svm_sigmoid_final_diagnostics.png](../results/figures/svm_sigmoid_final_diagnostics.png)
+- [svm_sigmoid_four_kernel_comparison.png](../results/figures/svm_sigmoid_four_kernel_comparison.png)
+- [svm_sigmoid_four_kernel_cv_metrics.png](../results/figures/svm_sigmoid_four_kernel_cv_metrics.png)
+- [svm_sigmoid_four_kernel_probability_quality.png](../results/figures/svm_sigmoid_four_kernel_probability_quality.png)
+- [svm_sigmoid_generalization_analysis.png](../results/figures/svm_sigmoid_generalization_analysis.png)
+- [svm_sigmoid_hyperparameter_analysis.png](../results/figures/svm_sigmoid_hyperparameter_analysis.png)
+- [svm_sigmoid_probability_comparison.png](../results/figures/svm_sigmoid_probability_comparison.png)
+- [svm_sigmoid_screening_heatmaps.png](../results/figures/svm_sigmoid_screening_heatmaps.png)
+- [svm_sigmoid_shortlisted_comparison.png](../results/figures/svm_sigmoid_shortlisted_comparison.png)
+
+### Limitations
+
+- The same cross-validation folds were used for hyperparameter tuning and model selection.
+- Out-of-fold diagnostics are development-set estimates rather than independent test results.
+- Candidate A remains the numerical AP winner.
+- Candidate B was selected using a pragmatic secondary-metric trade-off rather than a formal statistical equivalence test.
+- The sigmoid kernel is not positive semidefinite for all hyperparameter settings.
+- Solver convergence does not establish a globally optimal solution for an indefinite kernel.
+- Probability estimates exhibit imperfect calibration.
+- Default SVC predictions and probability thresholding at 0.5 can disagree.
+- Mean fold AP and pooled out-of-fold AP measure different aggregation procedures.
+- Computational timings may depend on runtime resources and parallel execution settings.
+- No statistical superiority over other SVM kernels has been established.
+- The reserved test set remains unused for training, tuning and model selection.
+- No PCA or resampling was performed.
+
+---
+
+## 5. Comprehensive SVM Kernel Comparison
+
+### Experimental Protocol
+
+- Dataset: Telco Customer Churn
+- Total observations: 7043
+- Training observations: 5634
+- Reserved test observations: 1409
+- Original input features: 19
+- Encoded features: 46
+- Stratified five-fold cross-validation
+- Random state: 42
+- Primary metric: Average Precision
+- Numerical preprocessing: StandardScaler
+- Categorical preprocessing: OneHotEncoder
+- Balanced class weighting for selected SVM models
+- No PCA
+- No resampling
+- Reserved test set not evaluated
+
+### Selected Hyperparameters
+
+| Kernel | C | gamma | degree | coef0 | Class Weight |
+| --- | --- | --- | --- | --- | --- |
+| Linear | 0.0100 | Not applicable | Not applicable | Not applicable | balanced |
+| RBF | 10.0000 | 0.0010 | Not applicable | Not applicable | balanced |
+| Polynomial | 0.5000 | 0.0100 | 3 | 0.5000 | balanced |
+| Sigmoid | 1.0000 | 0.0100 | Not applicable | -0.7500 | balanced |
+
+
+All four selected models use probability=True and
+random_state=42.
+
+### Baseline vs Selected Performance
+
+| Kernel | Baseline AP | Selected AP | Absolute Improvement |
+| --- | --- | --- | --- |
+| Linear | 0.6167 | 0.6584 | 0.0417 |
+| RBF | 0.6065 | 0.6595 | 0.0530 |
+| Polynomial | 0.5921 | 0.6602 | 0.0681 |
+| Sigmoid | 0.5299 | 0.6601 | 0.1302 |
+
+
+### Mean Five-Fold Cross-Validation Results
+
+| index | Linear SVM | RBF SVM | Polynomial SVM | Sigmoid SVM |
+| --- | --- | --- | --- | --- |
+| average_precision Mean | 0.6584 | 0.6595 | 0.6602 | 0.6601 |
+| average_precision Std | 0.0170 | 0.0161 | 0.0168 | 0.0168 |
+| roc_auc Mean | 0.8416 | 0.8424 | 0.8418 | 0.8420 |
+| roc_auc Std | 0.0095 | 0.0099 | 0.0104 | 0.0100 |
+| accuracy Mean | 0.7149 | 0.7055 | 0.7313 | 0.7254 |
+| accuracy Std | 0.0077 | 0.0087 | 0.0097 | 0.0097 |
+| precision Mean | 0.4787 | 0.4693 | 0.4962 | 0.4898 |
+| precision Std | 0.0076 | 0.0085 | 0.0113 | 0.0108 |
+| recall Mean | 0.8254 | 0.8334 | 0.8147 | 0.8181 |
+| recall Std | 0.0228 | 0.0204 | 0.0311 | 0.0292 |
+| f1 Mean | 0.6058 | 0.6003 | 0.6166 | 0.6125 |
+| f1 Std | 0.0046 | 0.0071 | 0.0149 | 0.0124 |
+| Train AP | 0.6598 | 0.6631 | 0.6651 | 0.6625 |
+| AP Gap | 0.0014 | 0.0036 | 0.0049 | 0.0025 |
+| Mean Fit Time (s) | 5.0506 | 7.0168 | 4.9034 | 7.7058 |
+
+
+### Pooled Out-of-Fold Comparison
+
+| index | Linear SVM | RBF SVM | Polynomial SVM | Sigmoid SVM |
+| --- | --- | --- | --- | --- |
+| PR-AUC (Decision Score) | 0.6533 | 0.6426 | 0.6576 | 0.6568 |
+| PR-AUC (Probability) | 0.6505 | 0.6326 | 0.6561 | 0.6550 |
+| ROC-AUC (Probability) | 0.8402 | 0.8372 | 0.8409 | 0.8410 |
+| Accuracy | 0.7149 | 0.7055 | 0.7313 | 0.7254 |
+| Precision | 0.4785 | 0.4691 | 0.4961 | 0.4896 |
+| Recall | 0.8254 | 0.8334 | 0.8147 | 0.8181 |
+| F1 | 0.6058 | 0.6003 | 0.6167 | 0.6126 |
+| Brier Score | 0.1398 | 0.1462 | 0.1376 | 0.1380 |
+| Log Loss | 0.4298 | 0.4448 | 0.4253 | 0.4256 |
+
+
+### Probability AP Aggregation Comparison
+
+| Model | Mean Fold Probability AP | Fold AP Std | Pooled OOF Probability AP | Difference (Mean - Pooled) |
+| --- | --- | --- | --- | --- |
+| Linear SVM | 0.658399 | 0.017069 | 0.650517 | 0.007882 |
+| RBF SVM | 0.659066 | 0.016217 | 0.632576 | 0.026489 |
+| Polynomial SVM | 0.660140 | 0.016849 | 0.656121 | 0.004019 |
+| Sigmoid SVM | 0.659993 | 0.016776 | 0.654971 | 0.005022 |
+
+
+### Numerical Metric Winners — Cross-Validation
+
+| Metric | Preferred Direction | Numerical Winner | Value |
+| --- | --- | --- | --- |
+| average_precision Mean | max | Polynomial SVM | 0.6602 |
+| average_precision Std | min | RBF SVM | 0.0161 |
+| roc_auc Mean | max | RBF SVM | 0.8424 |
+| accuracy Mean | max | Polynomial SVM | 0.7313 |
+| precision Mean | max | Polynomial SVM | 0.4962 |
+| recall Mean | max | RBF SVM | 0.8334 |
+| f1 Mean | max | Polynomial SVM | 0.6166 |
+| AP Gap | min | Linear SVM | 0.0014 |
+| Mean Fit Time (s) | min | Polynomial SVM | 4.9034 |
+
+
+### Numerical Metric Winners — Pooled OOF
+
+| Metric | Preferred Direction | Numerical Winner | Value |
+| --- | --- | --- | --- |
+| PR-AUC (Decision Score) | max | Polynomial SVM | 0.6576 |
+| PR-AUC (Probability) | max | Polynomial SVM | 0.6561 |
+| ROC-AUC (Probability) | max | Sigmoid SVM | 0.8410 |
+| Accuracy | max | Polynomial SVM | 0.7313 |
+| Precision | max | Polynomial SVM | 0.4961 |
+| Recall | max | RBF SVM | 0.8334 |
+| F1 | max | Polynomial SVM | 0.6167 |
+| Brier Score | min | Polynomial SVM | 0.1376 |
+| Log Loss | min | Polynomial SVM | 0.4253 |
+
+
+### Experimentation Summary
+
+| Kernel | Baseline CV Fits | Tuning Configurations | Tuning CV Fits | Probability Candidates | Probability CV Fits | Total Outer CV Fits |
+| --- | --- | --- | --- | --- | --- | --- |
+| Linear | 5 | 18 | 90 | 3 | 15 | 110 |
+| RBF | 5 | 28 | 140 | 4 | 20 | 165 |
+| Polynomial | 5 | 37 | 185 | 5 | 25 | 215 |
+| Sigmoid | 5 | 43 | 215 | 5 | 25 | 245 |
+
+
+- Total hyperparameter tuning configurations: 126
+- Total baseline outer CV fits: 20
+- Total tuning outer CV fits: 630
+- Total probability-enabled outer CV fits: 85
+- Total outer CV fits: 735
+- Final full-training refits: 4
+
+These counts exclude internal probability estimation fits.
+
+
+
+### Saved Model Verification
+
+| Model | Model Size (Bytes) | Metadata Size (Bytes) | Checksum | Dataset Consistency | Training Split Consistency | CV Consistency |
+| --- | --- | --- | --- | --- | --- | --- |
+| svm_linear | 125250 | 10220 | PASSED | PASSED | PASSED | PASSED |
+| svm_rbf | 123355 | 12031 | PASSED | PASSED | PASSED | PASSED |
+| svm_poly | 128202 | 13783 | PASSED | PASSED | PASSED | PASSED |
+| svm_sigmoid | 127072 | 15515 | PASSED | PASSED | PASSED | PASSED |
+
+
+### Comparative Conclusions
+
+- All four SVM kernels achieved competitive tuned AP.
+- Selected mean CV AP values ranged from 0.6584 to 0.6602.
+- Polynomial achieved the highest selected mean CV AP.
+- Polynomial also achieved the highest selected CV accuracy,
+  precision and F1.
+- Polynomial led seven of the nine pooled OOF metrics.
+- RBF achieved the highest mean CV ROC-AUC and recall.
+- Linear achieved the smallest observed training-validation
+  AP gap.
+- Sigmoid achieved the highest pooled probability ROC-AUC.
+- Balanced class weighting supported churn detection across
+  all four kernels, at the cost of additional false positives.
+- Nonlinear kernels offered only marginal ranking improvements
+  over tuned Linear SVM in the investigated configurations.
+- Polynomial is the provisional SVM recommendation based
+  on development-set performance.
+- All four fitted pipelines are retained for team integration.
+
+### Methodological Limitations
+
+- Cross-validation folds were reused during hyperparameter
+  selection; the reported estimates may be optimistic.
+- OOF results are development-set diagnostics, not independent
+  test-set estimates.
+- Small numerical differences do not establish statistical
+  superiority.
+- Average Precision is used as the project's PR-AUC metric;
+  it is not trapezoidal integration of the PR curve.
+- SVC class predictions and probability thresholding can
+  disagree.
+- Probability calibration is imperfect.
+- Fit times depend on hardware and runtime conditions.
+- Inference latency was not independently benchmarked.
+- The project-wide final evaluation must use the agreed
+  reserved test protocol after model configurations are frozen.
+- The reserved test set remains unused in this notebook.
+
+---
+

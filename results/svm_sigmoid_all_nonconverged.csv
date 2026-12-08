@@ -1,0 +1,1 @@
+Rank,C,gamma,coef0,Experiment,Class Weight,Max Iterations,PR-AUC Mean,PR-AUC Std,ROC-AUC,Accuracy,Precision,Recall,F1,Train PR-AUC,Fit Time (s),Total Time (s),Converged,Nonconverged Folds,Mean Iterations,Mean Support Vectors,Convergence Warnings,Warnings,PR-AUC Gap

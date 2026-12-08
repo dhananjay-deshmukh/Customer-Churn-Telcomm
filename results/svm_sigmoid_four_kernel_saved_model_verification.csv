@@ -1,0 +1,5 @@
+Model,Model Size (Bytes),Metadata Size (Bytes),Checksum,Dataset Consistency,Training Split Consistency,CV Consistency
+svm_linear,125250,10220,PASSED,PASSED,PASSED,PASSED
+svm_rbf,123355,12031,PASSED,PASSED,PASSED,PASSED
+svm_poly,128202,13783,PASSED,PASSED,PASSED,PASSED
+svm_sigmoid,127072,15515,PASSED,PASSED,PASSED,PASSED

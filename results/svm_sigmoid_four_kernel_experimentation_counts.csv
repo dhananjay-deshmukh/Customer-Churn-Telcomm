@@ -1,0 +1,5 @@
+Kernel,Baseline CV Fits,Tuning Configurations,Tuning CV Fits,Probability Candidates,Probability CV Fits,Total Outer CV Fits
+Linear,5,18,90,3,15,110
+RBF,5,28,140,4,20,165
+Polynomial,5,37,185,5,25,215
+Sigmoid,5,43,215,5,25,245
