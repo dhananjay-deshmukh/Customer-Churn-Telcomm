@@ -55,7 +55,7 @@ All four fitted pipelines have been serialized and verified.
 No PCA or resampling was performed. The reserved 20% test
 set remains unused pending final team-wide evaluation.
 
-### Multi-Layer Perceptron (MLP) — Jeevana Srinivasan
+### Multi-Layer Perceptron (MLP)
 
 Two final MLP variants were selected after extensive hyperparameter experimentation using scikit-learn's `MLPClassifier`.
 
