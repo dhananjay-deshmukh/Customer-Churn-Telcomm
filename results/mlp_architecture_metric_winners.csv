@@ -1,0 +1,12 @@
+Metric,Preferred Direction,Hidden Layers,Max Iterations,Value,Warning-Free Folds
+PR-AUC Mean,max,"(16,)",100,0.6544902019409174,0
+PR-AUC Std,min,"(32, 32)",500,0.012786927955754973,4
+ROC-AUC Mean,max,"(16,)",100,0.8436146774035331,0
+Accuracy Mean,max,"(16,)",100,0.8024501143418213,0
+Precision Mean,max,"(16,)",100,0.6572761007185581,0
+Recall Mean,max,"(32,)",200,0.5551839464882943,0
+F1 Mean,max,"(16,)",200,0.591956471789805,0
+Brier Score Mean,min,"(16,)",100,0.13598487027104733,0
+Log Loss Mean,min,"(16,)",100,0.4189047574748493,0
+PR-AUC Gap,min,"(16,)",100,0.04011928009184096,0
+Mean Fit Time (s),min,"(16,)",100,1.1951920375999634,0

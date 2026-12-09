@@ -1,0 +1,1041 @@
+[
+    {
+        "Experiment": "Refinement_A_Early_Stopping_val_0.1_patience_10",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_A_Early_Stopping_val_0.1_patience_20",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 20,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_A_Early_Stopping_val_0.15_patience_10",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.15,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_A_Early_Stopping_val_0.2_patience_10",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.2,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_B_Early_Stopping_val_0.1_patience_10",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_B_Early_Stopping_val_0.1_patience_20",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 20,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_B_Early_Stopping_val_0.15_patience_10",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.15,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_B_Early_Stopping_val_0.2_patience_10",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.2,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_C_Early_Stopping_val_0.1_patience_10",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_C_Early_Stopping_val_0.1_patience_20",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 20,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_C_Early_Stopping_val_0.15_patience_10",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.15,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_C_Early_Stopping_val_0.2_patience_10",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.2,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_D_Early_Stopping_val_0.1_patience_10",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "adam",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_D_Early_Stopping_val_0.1_patience_20",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 20,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "adam",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_D_Early_Stopping_val_0.15_patience_10",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "adam",
+            "tol": 0.0001,
+            "validation_fraction": 0.15,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_D_Early_Stopping_val_0.2_patience_10",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": true,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "adam",
+            "tol": 0.0001,
+            "validation_fraction": 0.2,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_A_Shorter_Duration_iter_25",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 25,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_A_Shorter_Duration_iter_50",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 50,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_A_Shorter_Duration_iter_75",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 75,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_B_Shorter_Duration_iter_25",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 25,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_B_Shorter_Duration_iter_50",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 50,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_B_Shorter_Duration_iter_75",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 75,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_C_Shorter_Duration_iter_25",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 25,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_C_Shorter_Duration_iter_50",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 50,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_C_Shorter_Duration_iter_75",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 75,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_A_Combined_Refinement_lr005_batch128",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": 128,
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.005,
+            "max_fun": 15000,
+            "max_iter": 100,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_A_Combined_Refinement_lr005_batch64",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": 64,
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.005,
+            "max_fun": 15000,
+            "max_iter": 100,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_A_Combined_Refinement_alpha03_lr005",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.3,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.005,
+            "max_fun": 15000,
+            "max_iter": 100,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_A_Combined_Refinement_alpha03_lr01",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.3,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 100,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_C_Combined_Refinement_lr02_batch128",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": 128,
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.02,
+            "max_fun": 15000,
+            "max_iter": 100,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_D_Combined_Refinement_lr005_batch128",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": 128,
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.005,
+            "max_fun": 15000,
+            "max_iter": 100,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "adam",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_F_LBFGS_Refinement_alpha_15.0_iter_500",
+        "Params": {
+            "activation": "relu",
+            "alpha": 15.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_F_LBFGS_Refinement_alpha_20.0_iter_500",
+        "Params": {
+            "activation": "relu",
+            "alpha": 20.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Experiment": "Refinement_F_LBFGS_Refinement_alpha_50.0_iter_500",
+        "Params": {
+            "activation": "relu",
+            "alpha": 50.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    }
+]

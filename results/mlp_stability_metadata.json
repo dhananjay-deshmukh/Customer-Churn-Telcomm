@@ -1,0 +1,27 @@
+{
+    "candidate_count": 7,
+    "original_cv_seed": 42,
+    "alternative_cv_seeds": [
+        7,
+        123,
+        2026
+    ],
+    "model_random_state": 42,
+    "n_splits": 5,
+    "stratified": true,
+    "shuffle": true,
+    "hyperparameters_frozen": true,
+    "new_cv_fits": 105,
+    "original_candidate_fits": 35,
+    "combined_candidate_fits": 140,
+    "original_search_fits": 770,
+    "cumulative_cv_fits": 875,
+    "execution_time_seconds": 153.76087777999965,
+    "reserved_test_evaluated": false,
+    "final_models_selected": true,
+    "limitation": "Alternative cross-validation uses the same training observations previously used for hyperparameter selection. It is a stability assessment, not an independent estimate of test performance.",
+    "selected_models": [
+        "mlp_lbfgs",
+        "mlp_sgd"
+    ]
+}

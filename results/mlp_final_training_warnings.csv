@@ -1,0 +1,5 @@
+Model,Category,Message
+mlp_lbfgs,DeprecationWarning,scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.
+mlp_lbfgs,DeprecationWarning,datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+mlp_sgd,DeprecationWarning,datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+mlp_sgd,ConvergenceWarning,Stochastic Optimizer: Maximum iterations (100) reached and the optimization hasn't converged yet.

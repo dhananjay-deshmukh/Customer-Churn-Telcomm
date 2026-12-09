@@ -1,0 +1,12 @@
+Metric,Preferred Direction,Experiment,Hidden Layers,Activation,Solver,Alpha,Value,Warning-Free Folds
+PR-AUC Mean,max,Refinement_F_LBFGS_Refinement_alpha_15.0_iter_500,"(8,)",relu,lbfgs,15.0,0.6680190971533932,5
+PR-AUC Std,min,Optimizer_B_LR_Schedule_invscaling,"(16,)",tanh,sgd,0.1,0.011736917124561645,5
+ROC-AUC Mean,max,Refinement_F_LBFGS_Refinement_alpha_15.0_iter_500,"(8,)",relu,lbfgs,15.0,0.8482752765719189,5
+Accuracy Mean,max,Refinement_A_Shorter_Duration_iter_75,"(16, 8)",tanh,sgd,0.1,0.8107928907913463,0
+Precision Mean,max,Optimizer_E_Learning_Rate_lr_0.0001,"(16,)",logistic,adam,0.01,0.7162536314260453,0
+Recall Mean,max,Refinement_C_Combined_Refinement_lr02_batch128,"(16, 8)",tanh,sgd,1.0,0.5799331103678931,5
+F1 Mean,max,Optimizer_A_Batch_Size_batch_128,"(16, 8)",tanh,sgd,0.1,0.6109584438419694,0
+Brier Score Mean,min,Refinement_F_LBFGS_Refinement_alpha_15.0_iter_500,"(8,)",relu,lbfgs,15.0,0.13400100484190616,5
+Log Loss Mean,min,Refinement_F_LBFGS_Refinement_alpha_15.0_iter_500,"(8,)",relu,lbfgs,15.0,0.41310777172537116,5
+PR-AUC Gap,min,Refinement_A_Early_Stopping_val_0.15_patience_10,"(16, 8)",tanh,sgd,0.1,-0.0021667294218201683,5
+Mean Fit Time (s),min,Regularization_E_alpha_100.0,"(8,)",relu,lbfgs,100.0,0.12882254579999425,5

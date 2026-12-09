@@ -1067,3 +1067,280 @@ These counts exclude internal probability estimation fits.
 
 ---
 
+## 6. Multi-Layer Perceptron (MLP)
+
+**Author:** Jeevana Srinivasan
+**Implementation:** scikit-learn MLPClassifier
+**Primary model:** `mlp_lbfgs`
+**Secondary model:** `mlp_sgd`
+
+### 6.1 Dataset and evaluation protocol
+
+| Item | Value |
+|---|---|
+| Dataset | Telco-Customer-Churn.csv |
+| Total observations | 7043 |
+| Training observations | 5634 |
+| Reserved test observations | 1409 |
+| Train-test split | Stratified 80:20 |
+| Random state | 42 |
+| Official CV | Stratified five-fold, shuffled |
+| Official CV random state | 42 |
+| Primary metric | Average Precision (PR-AUC measure) |
+| Original input features | 19 |
+| Encoded features | 46 |
+| Numerical preprocessing | StandardScaler |
+| Categorical preprocessing | OneHotEncoder |
+| PCA | Not performed |
+| Resampling | Not performed |
+| Class weighting | Not supported in this implementation |
+| Reserved test evaluation | Not performed |
+
+Preprocessing is fitted independently within each cross-validation training fold. Both final models include fitted preprocessing pipelines.
+
+- Dataset SHA-256: `88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a`
+- Training order SHA-256: `9060d3bbb66e745579f58db91b13205e134e6c25f8eb866af8c61c08d8401115`
+- Test order SHA-256: `aad552ce594bbb60508f760d867cb8ba0674861a958312d056654f49f5f3b8f0`
+- MLP CV SHA-256: `e28ced4135cc9fea1a9f6328ee62c34b9b1062899db94a2c5777206d14c39140`
+
+### 6.2 Hyperparameter experimentation
+
+| Stage | Cumulative configurations | CV fits | Best AP |
+|---|---:|---:|---:|
+| Baseline | 1 | 5 | 0.646310 |
+| Architecture and Duration | 22 | 110 | 0.654490 |
+| Activation and Solver | 48 | 240 | 0.665121 |
+| L2 Regularization | 78 | 390 | 0.665923 |
+| Optimizer Tuning | 120 | 600 | 0.665923 |
+| Early Stopping and Refinement | 154 | 770 | 0.668019 |
+
+- Total hyperparameter configurations: 154
+- Original hyperparameter search CV fits: 770
+- Supplementary stability CV fits: 105
+- Final OOF CV fits: 10
+- Total MLP CV fits: 885
+- Final full-training fits: 2
+
+- Baseline AP: 0.646310
+- Best AP: 0.668019
+- Absolute AP improvement: 0.021709
+- Relative AP improvement: 3.36%
+
+Investigated hyperparameters:
+
+- Single and double hidden-layer architectures
+- Hidden-layer widths and trainable parameter counts
+- ReLU, Tanh and Logistic activation functions
+- Adam, SGD and L-BFGS solvers
+- L2 regularization strength
+- Initial learning rate
+- Batch size
+- SGD learning-rate schedule
+- SGD momentum
+- Training duration
+- Internal early stopping
+- Validation fraction and stopping patience
+- Focused combinations of promising settings
+
+### 6.3 Selected MLP configurations
+
+| Parameter | MLP L-BFGS | MLP SGD |
+|---|---|---|
+| Role | Primary | Secondary |
+| Architecture | 46 → 8 → 1 | 46 → 16 → 8 → 1 |
+| Hidden activation | relu | tanh |
+| Output activation | Sigmoid | Sigmoid |
+| Solver | lbfgs | sgd |
+| Alpha | 15.0 | 0.3 |
+| Learning rate | Not applicable | 0.01 |
+| Learning-rate schedule | Not applicable | constant |
+| Batch size | Not applicable | auto |
+| Momentum | Not applicable | 0.9 |
+| Nesterov momentum | Not applicable | True |
+| Maximum iterations | 500 | 100 |
+| Early stopping | False | False |
+| Tolerance | 0.0001 | 0.0001 |
+| Trainable parameters | 385 | 897 |
+| Random state | 42 | 42 |
+
+Complete hyperparameter dictionaries are available in the corresponding model metadata JSON files.
+
+### 6.4 Official five-fold CV results
+
+These metrics use the project's original stratified five-fold CV with random state 42. They are the official MLP metrics for team-wide comparison.
+
+| Metric | MLP L-BFGS Mean ± SD | MLP SGD Mean ± SD |
+|---|---:|---:|
+| PR-AUC | 0.668019 ± 0.014588 | 0.667362 ± 0.014386 |
+| ROC-AUC | 0.848275 ± 0.011852 | 0.848025 ± 0.012461 |
+| Accuracy | 0.807953 ± 0.010050 | 0.807776 ± 0.014405 |
+| Precision | 0.677664 ± 0.028337 | 0.664225 ± 0.034797 |
+| Recall | 0.528428 ± 0.025646 | 0.559197 ± 0.024613 |
+| F1 | 0.593402 ± 0.021945 | 0.607005 ± 0.026979 |
+| Brier Score | 0.134001 ± 0.004707 | 0.134321 ± 0.005671 |
+| Log Loss | 0.413108 ± 0.011335 | 0.414214 ± 0.013589 |
+
+| Diagnostic | MLP L-BFGS | MLP SGD |
+|---|---:|---:|
+| Training-validation AP gap | 0.016085 | 0.017902 |
+| Mean fit time (s) | 0.821349 | 1.350597 |
+| Mean iterations | 375.000000 | 100.000000 |
+| Warning-free folds | 5.000000 | 0.000000 |
+| Convergence warnings | 0.000000 | 5.000000 |
+
+Standard deviations are population standard deviations across the five validation folds.
+
+### 6.5 Supplementary stability evaluation
+
+Seven frozen configurations were reevaluated using three alternative stratified CV partitions (seeds 7, 123 and 2026). Model random state remained 42 throughout. The original train-test split and official CV protocol were unchanged.
+
+| Candidate | Official AP | Alternative AP | Combined AP | Alternative accuracy | Alternative recall | Alternative F1 | Warning-free folds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| M1 | 0.668019 | 0.662525 | 0.663899 | 0.805586 | 0.528205 | 0.590473 | 15/15 |
+| M2 | 0.667362 | 0.662454 | 0.663681 | 0.808367 | 0.534671 | 0.596657 | 0/15 |
+| M3 | 0.665139 | 0.661428 | 0.662356 | 0.809135 | 0.536232 | 0.598093 | 0/15 |
+| M4 | 0.664023 | 0.658643 | 0.659988 | 0.806413 | 0.532219 | 0.593101 | 0/15 |
+| M5 | 0.661978 | 0.660851 | 0.661133 | 0.804816 | 0.546488 | 0.597381 | 15/15 |
+| M6 | 0.664016 | 0.662589 | 0.662946 | 0.805526 | 0.529766 | 0.591041 | 15/15 |
+| M7 | 0.663122 | 0.660616 | 0.661243 | 0.802331 | 0.545596 | 0.593577 | 15/15 |
+
+Alternative-partition results are supplementary robustness diagnostics, not official team metrics or independent test-set estimates.
+
+### 6.6 Out-of-fold evaluation
+
+Both frozen configurations were reevaluated using the official CV partition. All 16 original CV metric comparisons passed reproducibility checks.
+
+| Metric | MLP L-BFGS | MLP SGD |
+|---|---:|---:|
+| AP | 0.665119 | 0.663314 |
+| ROC-AUC | 0.847689 | 0.847241 |
+| Accuracy | 0.807952 | 0.807774 |
+| Precision | 0.676949 | 0.663492 |
+| Recall | 0.528428 | 0.559197 |
+| F1 | 0.593539 | 0.606897 |
+| Brier Score | 0.134001 | 0.134322 |
+| Log Loss | 0.413109 | 0.414216 |
+| Specificity | 0.908915 | 0.897560 |
+
+| Confusion matrix outcome | MLP L-BFGS | MLP SGD |
+|---|---:|---:|
+| True Negatives | 3762 | 3715 |
+| False Positives | 377 | 424 |
+| False Negatives | 705 | 659 |
+| True Positives | 790 | 836 |
+
+- OOF observations per model: 5634
+- OOF coverage: 100%
+- Classification agreement: 97.4973%
+- Disagreeing predictions: 141
+- Mean absolute probability difference: 0.021485
+- Probability correlation: 0.993077
+
+### 6.7 Final model training
+
+Both selected configurations were fitted on the complete training partition of 5,634 observations.
+
+| Metric | MLP L-BFGS | MLP SGD |
+|---|---:|---:|
+| Training PR-AUC | 0.687802 | 0.683467 |
+| Training ROC-AUC | 0.858830 | 0.856486 |
+| Training Accuracy | 0.813987 | 0.814519 |
+| Training Precision | 0.687973 | 0.690678 |
+| Training Recall | 0.547157 | 0.545151 |
+| Training F1 | 0.609538 | 0.609346 |
+| Training Brier Score | 0.129269 | 0.130280 |
+| Training Log Loss | 0.400119 | 0.403063 |
+| Fit time (s) | 2.787474 | 4.356679 |
+| Actual iterations | 340.000000 | 100.000000 |
+| Final objective loss | 0.411230 | 0.421251 |
+
+**Note:** These are in-sample training results, not unseen-data performance estimates.
+
+### 6.8 Final selection rationale
+
+**mlp_lbfgs — Primary**
+
+- Highest mean average precision in the original five-fold hyperparameter search.
+- Highest original CV ROC-AUC and best Brier score and log loss among the evaluated configurations.
+- Best worst-partition AP and smallest partition AP standard deviation across alternative CV seeds.
+- No convergence warnings in original or alternative cross-validation folds.
+- Compact single-hidden-layer architecture with 385 trainable parameters.
+- Selected as the primary recommended MLP model.
+
+**mlp_sgd — Secondary**
+
+- Second-highest original CV average precision.
+- Competitive AP across alternative CV partitions.
+- Higher default-threshold recall and F1 than the primary L-BFGS model.
+- Identifies 46 additional churners in pooled OOF predictions at the cost of 47 additional false alerts.
+- Provides a complementary two-hidden-layer Tanh architecture trained using SGD.
+- Selected despite iteration-limit warnings; the validated 100-iteration limit is retained.
+
+SGD correctly identifies 46 additional churners in pooled OOF predictions, at the cost of 47 additional false-positive alerts. L-BFGS remains the primary model due to its ranking, probability quality, stability and compactness.
+
+### 6.9 Limitations
+
+- MLPClassifier in scikit-learn 1.6.1 does not support class_weight or fit-time sample_weight.
+- Models were trained without class weighting or resampling.
+- Repeated hyperparameter selection on the original CV folds may produce optimistic validation estimates.
+- Alternative CV uses the same training observations and is supplementary robustness analysis, not an independent test estimate.
+- Pooled OOF metrics are post-selection diagnostics.
+- Default classification threshold was not tuned.
+- Probability quality was assessed without a separate post-hoc calibration model.
+- SGD reached the validated 100-iteration limit with convergence warnings in all original and alternative CV folds. The selected iteration limit is deliberately retained.
+- Final full-training fit produced convergence warnings; see final_training for actual messages.
+
+- Exact train-test membership across all teammates' notebooks has not been independently verified.
+- The reserved test set must be evaluated only after the team freezes its model configurations.
+
+### 6.10 Saved model artifacts
+
+| Artifact | Size (bytes) |
+|---|---:|
+| `models/mlp_lbfgs.joblib` | 11561 |
+| `models/mlp_lbfgs_metadata.json` | 19222 |
+| `models/mlp_sgd.joblib` | 27494 |
+| `models/mlp_sgd_metadata.json` | 19483 |
+
+- `mlp_lbfgs.joblib` SHA-256: `c220a95c1fb990b5cef4c4e2450ebd8b57e9c66c7c219ec288afadde149e2cf2`
+- `mlp_sgd.joblib` SHA-256: `6baa2c3feb08de0f3270ce2692efb5e94214a05f857d28590fd6ca5216a713fc`
+
+Both fitted pipelines were successfully reloaded and tested on 100 training observations. Class predictions and probabilities were exactly identical before and after serialization. Maximum probability difference was zero.
+
+### 6.11 Reproducibility environment
+
+| Component | Version / Value |
+|---|---|
+| python | 3.13.18 |
+| platform | Linux-6.6.159+-x86_64-with-glibc2.39 |
+| cpu_count | 2 |
+| scikit-learn | 1.6.1 |
+| numpy | 2.4.6 |
+| pandas | 2.2.3 |
+| scipy | 1.16.3 |
+| matplotlib | 3.10.0 |
+| seaborn | 0.13.2 |
+| joblib | 1.6.0 |
+
+### 6.12 Supporting artifacts
+
+- Notebook: `notebooks/03_mlp_jeevana.ipynb`
+- Complete configuration results: `results/mlp_all_results.csv`
+- Fold-level results: `results/mlp_all_folds.csv`
+- Hyperparameters: `results/mlp_all_configurations.json`
+- Stability analysis: `results/mlp_stability_new_fold_summary.csv`
+- OOF metrics: `results/mlp_final_oof_metrics.csv`
+- Final training: `results/mlp_final_training_summary.csv`
+- Model registry: `results/mlp_model_registry.json`
+- Model checksums: `results/mlp_model_artifact_manifest.csv`
+- Experimental figures: `results/figures/mlp_*.png`
+
+- Detailed experimentation log: https://docs.google.com/document/d/1vLqzCOpQVKo9W7I0Su89BtIP31FJbQAPs_g0HHWmV5M/edit
+
+**Final status:**
+
+- Hyperparameter experimentation completed.
+- Both final MLP configurations frozen.
+- Both pipelines trained and serialized.
+- Serialization and checksum verification passed.
+- Reserved test set not evaluated.

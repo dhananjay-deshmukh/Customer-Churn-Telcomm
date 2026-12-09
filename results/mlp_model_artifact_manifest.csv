@@ -1,0 +1,5 @@
+Model,Path,Size (bytes),SHA-256
+mlp_lbfgs,models/mlp_lbfgs.joblib,11561,c220a95c1fb990b5cef4c4e2450ebd8b57e9c66c7c219ec288afadde149e2cf2
+mlp_lbfgs,models/mlp_lbfgs_metadata.json,19222,769daba1980049b8b9c1cf695d565e48aae9392671f7e34b20a120a3d1f9943e
+mlp_sgd,models/mlp_sgd.joblib,27494,6baa2c3feb08de0f3270ce2692efb5e94214a05f857d28590fd6ca5216a713fc
+mlp_sgd,models/mlp_sgd_metadata.json,19483,174583b28b0e53171118880990377b91cf85dd8e57e830ce6d62d6ef502183c2

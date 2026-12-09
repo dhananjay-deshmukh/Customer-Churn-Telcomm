@@ -1,0 +1,43 @@
+Experiment,Family,Experiment Group,activation,alpha,batch_size,beta_1,beta_2,early_stopping,epsilon,hidden_layer_sizes,learning_rate,learning_rate_init,max_fun,max_iter,momentum,n_iter_no_change,nesterovs_momentum,power_t,random_state,shuffle,solver,tol,validation_fraction,verbose,warm_start
+Optimizer_A_Learning_Rate_lr_0.001,A,Learning_Rate,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.001,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_A_Learning_Rate_lr_0.005,A,Learning_Rate,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.005,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_A_Learning_Rate_lr_0.02,A,Learning_Rate,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.02,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_A_Learning_Rate_lr_0.05,A,Learning_Rate,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.05,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_B_Learning_Rate_lr_0.001,B,Learning_Rate,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.001,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_B_Learning_Rate_lr_0.005,B,Learning_Rate,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.005,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_B_Learning_Rate_lr_0.02,B,Learning_Rate,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.02,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_B_Learning_Rate_lr_0.05,B,Learning_Rate,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.05,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_C_Learning_Rate_lr_0.001,C,Learning_Rate,tanh,1.0,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.001,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_C_Learning_Rate_lr_0.005,C,Learning_Rate,tanh,1.0,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.005,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_C_Learning_Rate_lr_0.02,C,Learning_Rate,tanh,1.0,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.02,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_C_Learning_Rate_lr_0.05,C,Learning_Rate,tanh,1.0,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.05,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_D_Learning_Rate_lr_0.0001,D,Learning_Rate,tanh,1.0,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.0001,15000,100,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Optimizer_D_Learning_Rate_lr_0.0005,D,Learning_Rate,tanh,1.0,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.0005,15000,100,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Optimizer_D_Learning_Rate_lr_0.005,D,Learning_Rate,tanh,1.0,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.005,15000,100,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Optimizer_D_Learning_Rate_lr_0.01,D,Learning_Rate,tanh,1.0,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.01,15000,100,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Optimizer_E_Learning_Rate_lr_0.0001,E,Learning_Rate,logistic,0.01,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.0001,15000,100,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Optimizer_E_Learning_Rate_lr_0.0005,E,Learning_Rate,logistic,0.01,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.0005,15000,100,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Optimizer_E_Learning_Rate_lr_0.005,E,Learning_Rate,logistic,0.01,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.005,15000,100,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Optimizer_E_Learning_Rate_lr_0.01,E,Learning_Rate,logistic,0.01,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.01,15000,100,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Optimizer_A_Batch_Size_batch_32,A,Batch_Size,tanh,0.1,32,0.9,0.999,False,1e-08,"(16, 8)",constant,0.01,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_A_Batch_Size_batch_64,A,Batch_Size,tanh,0.1,64,0.9,0.999,False,1e-08,"(16, 8)",constant,0.01,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_A_Batch_Size_batch_128,A,Batch_Size,tanh,0.1,128,0.9,0.999,False,1e-08,"(16, 8)",constant,0.01,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_B_Batch_Size_batch_32,B,Batch_Size,tanh,0.1,32,0.9,0.999,False,1e-08,"(16,)",constant,0.01,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_B_Batch_Size_batch_64,B,Batch_Size,tanh,0.1,64,0.9,0.999,False,1e-08,"(16,)",constant,0.01,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_B_Batch_Size_batch_128,B,Batch_Size,tanh,0.1,128,0.9,0.999,False,1e-08,"(16,)",constant,0.01,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_D_Batch_Size_batch_32,D,Batch_Size,tanh,1.0,32,0.9,0.999,False,1e-08,"(16,)",constant,0.001,15000,100,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Optimizer_D_Batch_Size_batch_64,D,Batch_Size,tanh,1.0,64,0.9,0.999,False,1e-08,"(16,)",constant,0.001,15000,100,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Optimizer_D_Batch_Size_batch_128,D,Batch_Size,tanh,1.0,128,0.9,0.999,False,1e-08,"(16,)",constant,0.001,15000,100,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Optimizer_A_LR_Schedule_adaptive,A,LR_Schedule,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16, 8)",adaptive,0.01,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_A_LR_Schedule_invscaling,A,LR_Schedule,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16, 8)",invscaling,0.01,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_B_LR_Schedule_adaptive,B,LR_Schedule,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16,)",adaptive,0.01,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_B_LR_Schedule_invscaling,B,LR_Schedule,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16,)",invscaling,0.01,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_A_Momentum_momentum_0.0,A,Momentum,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.01,15000,100,0.0,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_A_Momentum_momentum_0.5,A,Momentum,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.01,15000,100,0.5,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_B_Momentum_momentum_0.0,B,Momentum,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.01,15000,100,0.0,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_B_Momentum_momentum_0.5,B,Momentum,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.01,15000,100,0.5,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Optimizer_F_LBFGS_Refinement_alpha_3.0_iter_100,F,LBFGS_Refinement,relu,3.0,auto,0.9,0.999,False,1e-08,"(8,)",constant,0.001,15000,100,0.9,10,True,0.5,42,True,lbfgs,0.0001,0.1,False,False
+Optimizer_F_LBFGS_Refinement_alpha_30.0_iter_100,F,LBFGS_Refinement,relu,30.0,auto,0.9,0.999,False,1e-08,"(8,)",constant,0.001,15000,100,0.9,10,True,0.5,42,True,lbfgs,0.0001,0.1,False,False
+Optimizer_F_LBFGS_Refinement_alpha_10.0_iter_200,F,LBFGS_Refinement,relu,10.0,auto,0.9,0.999,False,1e-08,"(8,)",constant,0.001,15000,200,0.9,10,True,0.5,42,True,lbfgs,0.0001,0.1,False,False
+Optimizer_F_LBFGS_Refinement_alpha_10.0_iter_500,F,LBFGS_Refinement,relu,10.0,auto,0.9,0.999,False,1e-08,"(8,)",constant,0.001,15000,500,0.9,10,True,0.5,42,True,lbfgs,0.0001,0.1,False,False
+Optimizer_F_LBFGS_Refinement_alpha_30.0_iter_500,F,LBFGS_Refinement,relu,30.0,auto,0.9,0.999,False,1e-08,"(8,)",constant,0.001,15000,500,0.9,10,True,0.5,42,True,lbfgs,0.0001,0.1,False,False

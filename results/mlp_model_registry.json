@@ -1,0 +1,31 @@
+{
+    "default_model": "mlp_lbfgs",
+    "models": [
+        {
+            "name": "mlp_lbfgs",
+            "role": "Primary",
+            "model_path": "models/mlp_lbfgs.joblib",
+            "metadata_path": "models/mlp_lbfgs_metadata.json",
+            "official_cv_ap": 0.6680190971533932,
+            "input_format": "cleaned feature DataFrame",
+            "prediction_method": "predict",
+            "risk_probability_method": "predict_proba",
+            "positive_class": 1
+        },
+        {
+            "name": "mlp_sgd",
+            "role": "Secondary",
+            "model_path": "models/mlp_sgd.joblib",
+            "metadata_path": "models/mlp_sgd_metadata.json",
+            "official_cv_ap": 0.6673623545582903,
+            "input_format": "cleaned feature DataFrame",
+            "prediction_method": "predict",
+            "risk_probability_method": "predict_proba",
+            "positive_class": 1
+        }
+    ],
+    "random_state": 42,
+    "training_samples": 5634,
+    "reserved_test_samples": 1409,
+    "reserved_test_evaluated": false
+}

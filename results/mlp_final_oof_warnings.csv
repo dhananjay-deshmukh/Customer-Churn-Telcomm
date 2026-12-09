@@ -1,0 +1,21 @@
+Model,Fold,Category,Message
+mlp_lbfgs,1,DeprecationWarning,scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.
+mlp_lbfgs,1,DeprecationWarning,datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+mlp_lbfgs,2,DeprecationWarning,scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.
+mlp_lbfgs,2,DeprecationWarning,datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+mlp_lbfgs,3,DeprecationWarning,scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.
+mlp_lbfgs,3,DeprecationWarning,datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+mlp_lbfgs,4,DeprecationWarning,scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.
+mlp_lbfgs,4,DeprecationWarning,datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+mlp_lbfgs,5,DeprecationWarning,scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.
+mlp_lbfgs,5,DeprecationWarning,datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+mlp_sgd,1,DeprecationWarning,datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+mlp_sgd,1,ConvergenceWarning,Stochastic Optimizer: Maximum iterations (100) reached and the optimization hasn't converged yet.
+mlp_sgd,2,DeprecationWarning,datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+mlp_sgd,2,ConvergenceWarning,Stochastic Optimizer: Maximum iterations (100) reached and the optimization hasn't converged yet.
+mlp_sgd,3,DeprecationWarning,datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+mlp_sgd,3,ConvergenceWarning,Stochastic Optimizer: Maximum iterations (100) reached and the optimization hasn't converged yet.
+mlp_sgd,4,DeprecationWarning,datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+mlp_sgd,4,ConvergenceWarning,Stochastic Optimizer: Maximum iterations (100) reached and the optimization hasn't converged yet.
+mlp_sgd,5,DeprecationWarning,datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+mlp_sgd,5,ConvergenceWarning,Stochastic Optimizer: Maximum iterations (100) reached and the optimization hasn't converged yet.

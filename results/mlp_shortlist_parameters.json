@@ -1,0 +1,230 @@
+[
+    {
+        "Candidate": "M1",
+        "Selection Rationale": "AP winner",
+        "Experiment": "Refinement_F_LBFGS_Refinement_alpha_15.0_iter_500",
+        "Params": {
+            "activation": "relu",
+            "alpha": 15.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Candidate": "M2",
+        "Selection Rationale": "Best SGD",
+        "Experiment": "Refinement_A_Combined_Refinement_alpha03_lr01",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.3,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 100,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Candidate": "M3",
+        "Selection Rationale": "Accuracy winner",
+        "Experiment": "Refinement_A_Shorter_Duration_iter_75",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 75,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Candidate": "M4",
+        "Selection Rationale": "F1 winner",
+        "Experiment": "Optimizer_A_Batch_Size_batch_128",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 0.1,
+            "batch_size": 128,
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.01,
+            "max_fun": 15000,
+            "max_iter": 100,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Candidate": "M5",
+        "Selection Rationale": "Recall winner",
+        "Experiment": "Refinement_C_Combined_Refinement_lr02_batch128",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": 128,
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16,
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.02,
+            "max_fun": 15000,
+            "max_iter": 100,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "sgd",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Candidate": "M6",
+        "Selection Rationale": "Strongly regularized L-BFGS",
+        "Experiment": "Optimizer_F_LBFGS_Refinement_alpha_30.0_iter_500",
+        "Params": {
+            "activation": "relu",
+            "alpha": 30.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                8
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "max_fun": 15000,
+            "max_iter": 500,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    },
+    {
+        "Candidate": "M7",
+        "Selection Rationale": "Warning-free Adam",
+        "Experiment": "Optimizer_D_Learning_Rate_lr_0.005",
+        "Params": {
+            "activation": "tanh",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+                16
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.005,
+            "max_fun": 15000,
+            "max_iter": 100,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 42,
+            "shuffle": true,
+            "solver": "adam",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+        }
+    }
+]

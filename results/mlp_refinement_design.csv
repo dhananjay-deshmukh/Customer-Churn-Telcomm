@@ -1,0 +1,35 @@
+Experiment,Family,Experiment Group,activation,alpha,batch_size,beta_1,beta_2,early_stopping,epsilon,hidden_layer_sizes,learning_rate,learning_rate_init,max_fun,max_iter,momentum,n_iter_no_change,nesterovs_momentum,power_t,random_state,shuffle,solver,tol,validation_fraction,verbose,warm_start
+Refinement_A_Early_Stopping_val_0.1_patience_10,A,Early_Stopping,tanh,0.1,auto,0.9,0.999,True,1e-08,"(16, 8)",constant,0.01,15000,500,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_A_Early_Stopping_val_0.1_patience_20,A,Early_Stopping,tanh,0.1,auto,0.9,0.999,True,1e-08,"(16, 8)",constant,0.01,15000,500,0.9,20,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_A_Early_Stopping_val_0.15_patience_10,A,Early_Stopping,tanh,0.1,auto,0.9,0.999,True,1e-08,"(16, 8)",constant,0.01,15000,500,0.9,10,True,0.5,42,True,sgd,0.0001,0.15,False,False
+Refinement_A_Early_Stopping_val_0.2_patience_10,A,Early_Stopping,tanh,0.1,auto,0.9,0.999,True,1e-08,"(16, 8)",constant,0.01,15000,500,0.9,10,True,0.5,42,True,sgd,0.0001,0.2,False,False
+Refinement_B_Early_Stopping_val_0.1_patience_10,B,Early_Stopping,tanh,0.1,auto,0.9,0.999,True,1e-08,"(16,)",constant,0.01,15000,500,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_B_Early_Stopping_val_0.1_patience_20,B,Early_Stopping,tanh,0.1,auto,0.9,0.999,True,1e-08,"(16,)",constant,0.01,15000,500,0.9,20,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_B_Early_Stopping_val_0.15_patience_10,B,Early_Stopping,tanh,0.1,auto,0.9,0.999,True,1e-08,"(16,)",constant,0.01,15000,500,0.9,10,True,0.5,42,True,sgd,0.0001,0.15,False,False
+Refinement_B_Early_Stopping_val_0.2_patience_10,B,Early_Stopping,tanh,0.1,auto,0.9,0.999,True,1e-08,"(16,)",constant,0.01,15000,500,0.9,10,True,0.5,42,True,sgd,0.0001,0.2,False,False
+Refinement_C_Early_Stopping_val_0.1_patience_10,C,Early_Stopping,tanh,1.0,auto,0.9,0.999,True,1e-08,"(16, 8)",constant,0.01,15000,500,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_C_Early_Stopping_val_0.1_patience_20,C,Early_Stopping,tanh,1.0,auto,0.9,0.999,True,1e-08,"(16, 8)",constant,0.01,15000,500,0.9,20,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_C_Early_Stopping_val_0.15_patience_10,C,Early_Stopping,tanh,1.0,auto,0.9,0.999,True,1e-08,"(16, 8)",constant,0.01,15000,500,0.9,10,True,0.5,42,True,sgd,0.0001,0.15,False,False
+Refinement_C_Early_Stopping_val_0.2_patience_10,C,Early_Stopping,tanh,1.0,auto,0.9,0.999,True,1e-08,"(16, 8)",constant,0.01,15000,500,0.9,10,True,0.5,42,True,sgd,0.0001,0.2,False,False
+Refinement_D_Early_Stopping_val_0.1_patience_10,D,Early_Stopping,tanh,1.0,auto,0.9,0.999,True,1e-08,"(16,)",constant,0.001,15000,500,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Refinement_D_Early_Stopping_val_0.1_patience_20,D,Early_Stopping,tanh,1.0,auto,0.9,0.999,True,1e-08,"(16,)",constant,0.001,15000,500,0.9,20,True,0.5,42,True,adam,0.0001,0.1,False,False
+Refinement_D_Early_Stopping_val_0.15_patience_10,D,Early_Stopping,tanh,1.0,auto,0.9,0.999,True,1e-08,"(16,)",constant,0.001,15000,500,0.9,10,True,0.5,42,True,adam,0.0001,0.15,False,False
+Refinement_D_Early_Stopping_val_0.2_patience_10,D,Early_Stopping,tanh,1.0,auto,0.9,0.999,True,1e-08,"(16,)",constant,0.001,15000,500,0.9,10,True,0.5,42,True,adam,0.0001,0.2,False,False
+Refinement_A_Shorter_Duration_iter_25,A,Shorter_Duration,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.01,15000,25,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_A_Shorter_Duration_iter_50,A,Shorter_Duration,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.01,15000,50,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_A_Shorter_Duration_iter_75,A,Shorter_Duration,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.01,15000,75,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_B_Shorter_Duration_iter_25,B,Shorter_Duration,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.01,15000,25,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_B_Shorter_Duration_iter_50,B,Shorter_Duration,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.01,15000,50,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_B_Shorter_Duration_iter_75,B,Shorter_Duration,tanh,0.1,auto,0.9,0.999,False,1e-08,"(16,)",constant,0.01,15000,75,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_C_Shorter_Duration_iter_25,C,Shorter_Duration,tanh,1.0,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.01,15000,25,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_C_Shorter_Duration_iter_50,C,Shorter_Duration,tanh,1.0,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.01,15000,50,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_C_Shorter_Duration_iter_75,C,Shorter_Duration,tanh,1.0,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.01,15000,75,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_A_Combined_Refinement_lr005_batch128,A,Combined_Refinement,tanh,0.1,128,0.9,0.999,False,1e-08,"(16, 8)",constant,0.005,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_A_Combined_Refinement_lr005_batch64,A,Combined_Refinement,tanh,0.1,64,0.9,0.999,False,1e-08,"(16, 8)",constant,0.005,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_A_Combined_Refinement_alpha03_lr005,A,Combined_Refinement,tanh,0.3,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.005,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_A_Combined_Refinement_alpha03_lr01,A,Combined_Refinement,tanh,0.3,auto,0.9,0.999,False,1e-08,"(16, 8)",constant,0.01,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_C_Combined_Refinement_lr02_batch128,C,Combined_Refinement,tanh,1.0,128,0.9,0.999,False,1e-08,"(16, 8)",constant,0.02,15000,100,0.9,10,True,0.5,42,True,sgd,0.0001,0.1,False,False
+Refinement_D_Combined_Refinement_lr005_batch128,D,Combined_Refinement,tanh,1.0,128,0.9,0.999,False,1e-08,"(16,)",constant,0.005,15000,100,0.9,10,True,0.5,42,True,adam,0.0001,0.1,False,False
+Refinement_F_LBFGS_Refinement_alpha_15.0_iter_500,F,LBFGS_Refinement,relu,15.0,auto,0.9,0.999,False,1e-08,"(8,)",constant,0.001,15000,500,0.9,10,True,0.5,42,True,lbfgs,0.0001,0.1,False,False
+Refinement_F_LBFGS_Refinement_alpha_20.0_iter_500,F,LBFGS_Refinement,relu,20.0,auto,0.9,0.999,False,1e-08,"(8,)",constant,0.001,15000,500,0.9,10,True,0.5,42,True,lbfgs,0.0001,0.1,False,False
+Refinement_F_LBFGS_Refinement_alpha_50.0_iter_500,F,LBFGS_Refinement,relu,50.0,auto,0.9,0.999,False,1e-08,"(8,)",constant,0.001,15000,500,0.9,10,True,0.5,42,True,lbfgs,0.0001,0.1,False,False

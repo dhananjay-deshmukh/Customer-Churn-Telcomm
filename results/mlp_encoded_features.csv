@@ -1,0 +1,47 @@
+Feature Number,Encoded Feature
+1,num__tenure
+2,num__MonthlyCharges
+3,num__TotalCharges
+4,cat__gender_Female
+5,cat__gender_Male
+6,cat__SeniorCitizen_No
+7,cat__SeniorCitizen_Yes
+8,cat__Partner_No
+9,cat__Partner_Yes
+10,cat__Dependents_No
+11,cat__Dependents_Yes
+12,cat__PhoneService_No
+13,cat__PhoneService_Yes
+14,cat__MultipleLines_No
+15,cat__MultipleLines_No phone service
+16,cat__MultipleLines_Yes
+17,cat__InternetService_DSL
+18,cat__InternetService_Fiber optic
+19,cat__InternetService_No
+20,cat__OnlineSecurity_No
+21,cat__OnlineSecurity_No internet service
+22,cat__OnlineSecurity_Yes
+23,cat__OnlineBackup_No
+24,cat__OnlineBackup_No internet service
+25,cat__OnlineBackup_Yes
+26,cat__DeviceProtection_No
+27,cat__DeviceProtection_No internet service
+28,cat__DeviceProtection_Yes
+29,cat__TechSupport_No
+30,cat__TechSupport_No internet service
+31,cat__TechSupport_Yes
+32,cat__StreamingTV_No
+33,cat__StreamingTV_No internet service
+34,cat__StreamingTV_Yes
+35,cat__StreamingMovies_No
+36,cat__StreamingMovies_No internet service
+37,cat__StreamingMovies_Yes
+38,cat__Contract_Month-to-month
+39,cat__Contract_One year
+40,cat__Contract_Two year
+41,cat__PaperlessBilling_No
+42,cat__PaperlessBilling_Yes
+43,cat__PaymentMethod_Bank transfer (automatic)
+44,cat__PaymentMethod_Credit card (automatic)
+45,cat__PaymentMethod_Electronic check
+46,cat__PaymentMethod_Mailed check

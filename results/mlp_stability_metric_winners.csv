@@ -1,0 +1,16 @@
+Metric,Preferred Direction,Winner,Value
+PR-AUC Mean,max,M6,0.6625892469352644
+PR-AUC Std,min,M1,0.029138290001559517
+Worst Partition AP,max,M1,0.6622665009073107
+Partition AP Std,min,M1,0.0002303375113583018
+ROC-AUC Mean,max,M1,0.8465618359591384
+Accuracy Mean,max,M3,0.8091353152582368
+Precision Mean,max,M3,0.6779487717329079
+Recall Mean,max,M5,0.5464882943143813
+F1 Mean,max,M3,0.5980934692789968
+Brier Score Mean,min,M1,0.13468256996489641
+Log Loss Mean,min,M1,0.4147766292973729
+PR-AUC Gap,min,M5,0.006497980575818866
+Warning-Free Rate,max,"M6, M1, M5, M7",1.0
+Trainable Parameters,min,"M6, M1",385.0
+Mean Fit Time (s),min,M6,0.3962858480667213
