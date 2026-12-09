@@ -1,0 +1,406 @@
+{
+    "model_name": "gaussian_nb",
+    "algorithm": "Gaussian Naive Bayes",
+    "family": "Bayes",
+    "role": "Part 2 model (no feature engineering)",
+    "author": "Lalithambica",
+    "created_at_utc": "2026-12-09T18:18:44.957236+00:00",
+    "source_notebook": "FinalProject.ipynb (Part 2, cells 12-23)",
+    "model_path": "models/gaussian_nb.joblib",
+    "model_sha256": "bb8eb8b9e6eac89ef43e29dbcfe23ff8757965db35bddc5ac4001b8ae741738e",
+    "model_size_bytes": 9401,
+    "estimator_class": "GaussianNB",
+    "pipeline_steps": [
+        [
+            "prep",
+            "ColumnTransformer"
+        ],
+        [
+            "clf",
+            "GaussianNB"
+        ]
+    ],
+    "hyperparameters": {
+        "priors": [
+            0.5,
+            0.5
+        ],
+        "var_smoothing": 1.0
+    },
+    "tuned_hyperparameters": {
+        "clf__var_smoothing": 1.0
+    },
+    "tuning": {
+        "method": "GridSearchCV",
+        "scoring": "average_precision",
+        "cv": "the 5 folds below",
+        "refit_on": "full training set (5634 rows)",
+        "search_space": {
+            "clf__var_smoothing": [
+                1e-09,
+                1e-08,
+                1e-07,
+                1e-06,
+                1e-05,
+                0.0001,
+                0.001,
+                0.01,
+                0.1,
+                1.0,
+                10.0,
+                100.0
+            ],
+            "selection_rule": "best CV PR-AUC among var_smoothing <= 1 (above 1 all probabilities collapse towards 0.5)"
+        },
+        "baseline_default_hyperparameters": {
+            "clf__var_smoothing": 1e-09
+        },
+        "baseline_cv_average_precision": {
+            "mean": 0.6086350324973795,
+            "std": 0.015569474921647366
+        }
+    },
+    "dataset": {
+        "filename": "Telco-Customer-Churn.csv",
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "total_samples": 7043,
+        "training_samples": 5634,
+        "reserved_test_samples": 1409,
+        "training_split_sha256": "9060d3bbb66e745579f58db91b13205e134e6c25f8eb866af8c61c08d8401115",
+        "test_split_sha256": "aad552ce594bbb60508f760d867cb8ba0674861a958312d056654f49f5f3b8f0",
+        "training_membership_sha256": "03f1288730da673d41b8eb48eacb6fd6f5927e81e41c8c43977d22829c9c6ea7",
+        "test_membership_sha256": "5a1e4151edce41bd187447ed585a7eb43c386eb90143450f71cadf72158dcb73",
+        "checksum_method": "SHA-256 of little-endian int64 index bytes; membership fingerprints use sorted indices.",
+        "test_size": 0.2,
+        "stratified": true,
+        "random_state": 42,
+        "target": "Churn",
+        "positive_class": 1,
+        "negative_class": 0,
+        "test_set_used_for_evaluation": true,
+        "test_set_note": "The test set was scored once, after all models were tuned and selected on 5-fold CV of the training set."
+    },
+    "preprocessing": {
+        "input_feature_order": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+        ],
+        "original_feature_count": 19,
+        "feature_engineering": false,
+        "feature_engineering_function": null,
+        "feature_engineering_steps": null,
+        "numeric_features": [
+            "tenure",
+            "MonthlyCharges",
+            "TotalCharges"
+        ],
+        "categorical_features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+        ],
+        "encoded_feature_count": 46,
+        "encoded_feature_names": [
+            "num__tenure",
+            "num__MonthlyCharges",
+            "num__TotalCharges",
+            "cat__gender_Female",
+            "cat__gender_Male",
+            "cat__SeniorCitizen_No",
+            "cat__SeniorCitizen_Yes",
+            "cat__Partner_No",
+            "cat__Partner_Yes",
+            "cat__Dependents_No",
+            "cat__Dependents_Yes",
+            "cat__PhoneService_No",
+            "cat__PhoneService_Yes",
+            "cat__MultipleLines_No",
+            "cat__MultipleLines_No phone service",
+            "cat__MultipleLines_Yes",
+            "cat__InternetService_DSL",
+            "cat__InternetService_Fiber optic",
+            "cat__InternetService_No",
+            "cat__OnlineSecurity_No",
+            "cat__OnlineSecurity_No internet service",
+            "cat__OnlineSecurity_Yes",
+            "cat__OnlineBackup_No",
+            "cat__OnlineBackup_No internet service",
+            "cat__OnlineBackup_Yes",
+            "cat__DeviceProtection_No",
+            "cat__DeviceProtection_No internet service",
+            "cat__DeviceProtection_Yes",
+            "cat__TechSupport_No",
+            "cat__TechSupport_No internet service",
+            "cat__TechSupport_Yes",
+            "cat__StreamingTV_No",
+            "cat__StreamingTV_No internet service",
+            "cat__StreamingTV_Yes",
+            "cat__StreamingMovies_No",
+            "cat__StreamingMovies_No internet service",
+            "cat__StreamingMovies_Yes",
+            "cat__Contract_Month-to-month",
+            "cat__Contract_One year",
+            "cat__Contract_Two year",
+            "cat__PaperlessBilling_No",
+            "cat__PaperlessBilling_Yes",
+            "cat__PaymentMethod_Bank transfer (automatic)",
+            "cat__PaymentMethod_Credit card (automatic)",
+            "cat__PaymentMethod_Electronic check",
+            "cat__PaymentMethod_Mailed check"
+        ],
+        "column_transformer": [
+            [
+                "num",
+                "StandardScaler",
+                [
+                    "tenure",
+                    "MonthlyCharges",
+                    "TotalCharges"
+                ]
+            ],
+            [
+                "cat",
+                "OneHotEncoder",
+                [
+                    "gender",
+                    "SeniorCitizen",
+                    "Partner",
+                    "Dependents",
+                    "PhoneService",
+                    "MultipleLines",
+                    "InternetService",
+                    "OnlineSecurity",
+                    "OnlineBackup",
+                    "DeviceProtection",
+                    "TechSupport",
+                    "StreamingTV",
+                    "StreamingMovies",
+                    "Contract",
+                    "PaperlessBilling",
+                    "PaymentMethod"
+                ]
+            ]
+        ],
+        "class_balancing": "priors=[0.5, 0.5]",
+        "fold_local_preprocessing": true
+    },
+    "cross_validation": {
+        "method": "StratifiedKFold",
+        "n_splits": 5,
+        "shuffle": true,
+        "random_state": 42,
+        "checksum": "e28ced4135cc9fea1a9f6328ee62c34b9b1062899db94a2c5777206d14c39140",
+        "checksum_method": "SHA-256 over ordered fold partitions, each prefixed with its length as little-endian int64.",
+        "primary_metric": "average_precision",
+        "primary_metric_note": "Average precision is used as the project's PR-AUC measure.",
+        "threshold_note": "accuracy, precision, recall, F1, specificity and MCC use the 0.5 threshold",
+        "metrics": {
+            "average_precision": {
+                "mean": 0.6337527739851971,
+                "std": 0.014017498915428991,
+                "fold_scores": [
+                    0.6184417270448936,
+                    0.6269315765054463,
+                    0.6432747571488925,
+                    0.6563569379882094,
+                    0.6237588712385442
+                ]
+            },
+            "roc_auc": {
+                "mean": 0.8296549212920821,
+                "std": 0.010166889129560324,
+                "fold_scores": [
+                    0.8260142503998836,
+                    0.81843059796746,
+                    0.8240834989417221,
+                    0.8481714410353353,
+                    0.8315748181160095
+                ]
+            },
+            "accuracy": {
+                "mean": 0.6430604522293898,
+                "std": 0.0061810984223720986,
+                "fold_scores": [
+                    0.6512866015971606,
+                    0.6459627329192547,
+                    0.6388642413487134,
+                    0.6335403726708074,
+                    0.6456483126110124
+                ]
+            },
+            "precision": {
+                "mean": 0.41847146284403697,
+                "std": 0.004026459384749582,
+                "fold_scores": [
+                    0.4249201277955272,
+                    0.41961414790996787,
+                    0.41509433962264153,
+                    0.4133738601823708,
+                    0.41935483870967744
+                ]
+            },
+            "recall": {
+                "mean": 0.8849498327759197,
+                "std": 0.014283716725125491,
+                "fold_scores": [
+                    0.8896321070234113,
+                    0.8729096989966555,
+                    0.882943143812709,
+                    0.9096989966555183,
+                    0.8695652173913043
+                ]
+            },
+            "f1": {
+                "mean": 0.5681783479080043,
+                "std": 0.0036877369792107074,
+                "fold_scores": [
+                    0.5751351351351351,
+                    0.5667752442996743,
+                    0.5647058823529412,
+                    0.5684430512016719,
+                    0.5658324265505985
+                ]
+            },
+            "specificity": {
+                "mean": 0.5556919545064227,
+                "std": 0.012199392290989148,
+                "fold_scores": [
+                    0.5652173913043478,
+                    0.5640096618357487,
+                    0.5507246376811594,
+                    0.533816425120773,
+                    0.5646916565900847
+                ]
+            },
+            "balanced_accuracy": {
+                "mean": 0.7203208936411711,
+                "std": 0.003958390844954722,
+                "fold_scores": [
+                    0.7274247491638796,
+                    0.7184596804162021,
+                    0.7168338907469343,
+                    0.7217577108881457,
+                    0.7171284369906945
+                ]
+            },
+            "mcc": {
+                "mean": 0.392186088223376,
+                "std": 0.007312547005480643,
+                "fold_scores": [
+                    0.4041219622350704,
+                    0.38789231093434307,
+                    0.3861345094582957,
+                    0.39724653703567664,
+                    0.38553512145349383
+                ]
+            },
+            "log_loss": {
+                "mean": 0.7651188643145305,
+                "std": 0.01395549405646962,
+                "fold_scores": [
+                    0.749809716514115,
+                    0.7764051096811081,
+                    0.7849379307537406,
+                    0.7640937342899643,
+                    0.750347830333724
+                ]
+            },
+            "brier_score": {
+                "mean": 0.25591136110819135,
+                "std": 0.005303775326259381,
+                "fold_scores": [
+                    0.2489314097953987,
+                    0.25769742448582117,
+                    0.2644402110398789,
+                    0.2565284100312635,
+                    0.25195935018859467
+                ]
+            }
+        },
+        "train_average_precision": 0.632801143300813,
+        "pr_auc_gap": -0.000951630684384086
+    },
+    "test_metrics": {
+        "average_precision": 0.6107377651030329,
+        "roc_auc": 0.8220930532950994,
+        "accuracy": 0.6323633782824698,
+        "precision": 0.41089108910891087,
+        "recall": 0.8877005347593583,
+        "f1": 0.5617597292724196,
+        "specificity": 0.5400966183574879,
+        "balanced_accuracy": 0.7138985765584231,
+        "mcc": 0.3819451060914178,
+        "log_loss": 0.7866155424716712,
+        "brier_score": 0.26225806131173823,
+        "true_negatives": 559,
+        "false_positives": 476,
+        "false_negatives": 42,
+        "true_positives": 332
+    },
+    "prediction_policy": {
+        "classification": "predict",
+        "risk_probability": "predict_proba",
+        "positive_probability_column": 1,
+        "default_threshold": 0.5,
+        "f1_threshold_from_oof_training_predictions": 0.7955872261461978,
+        "threshold_tuned": false,
+        "post_hoc_calibration": false,
+        "input": "a DataFrame with the 19 raw feature columns (customerID and Churn removed, TotalCharges numeric, SeniorCitizen as 'No'/'Yes')"
+    },
+    "selection_rationale": [
+        "Gaussian Naive Bayes baseline; heavy smoothing (var_smoothing = 1) compensates for the 0/1 one-hot columns."
+    ],
+    "limitations": [
+        "Assumes every column is normal and independent; one-hot 0/1 columns break this.",
+        "Lowest precision and accuracy of the saved models.",
+        "Pickled with scikit-learn 1.9.1; load it with the same version."
+    ],
+    "serialization_verification": {
+        "reloaded_in_same_process": true,
+        "reloaded_in_fresh_process": true,
+        "verification_samples": 1409,
+        "sample_source": "reserved test partition",
+        "predictions_identical": true,
+        "maximum_difference": 0.0,
+        "passed": true
+    },
+    "environment": {
+        "python": "3.12.4",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "joblib": "1.6.0"
+    }
+}

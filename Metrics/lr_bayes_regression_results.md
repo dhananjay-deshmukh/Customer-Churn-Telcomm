@@ -48,7 +48,8 @@
 ### Saved Artifacts
 
 - Model: models/logistic_regression_l1.joblib
-- Metrics: models/logistic_regression_l1.json
+- SHA256: 39fdd71b721cbe331ece0de34c4c235c92705da8891a5b2538277e5d884251eb
+- Metadata: models/logistic_regression_l1_metadata.json
 
 ## 2. Logistic Regression L2 (Ridge)
 
@@ -83,7 +84,8 @@
 ### Saved Artifacts
 
 - Model: models/logistic_regression_l2.joblib
-- Metrics: models/logistic_regression_l2.json
+- SHA256: d86dae9b15207ded629ee2e0541f27d73ec157148d54c2458be8de890c875a5a
+- Metadata: models/logistic_regression_l2_metadata.json
 
 ## 3. Categorical Naive Bayes
 
@@ -116,7 +118,8 @@
 ### Saved Artifacts
 
 - Model: models/categorical_nb.joblib
-- Metrics: models/categorical_nb.json
+- SHA256: 871d88e1c58e2728598c4b096117ace7668dfb1dfcca5650a50dc1ad79873dca
+- Metadata: models/categorical_nb_metadata.json
 
 ## 4. Gaussian Naive Bayes
 
@@ -147,7 +150,8 @@
 ### Saved Artifacts
 
 - Model: models/gaussian_nb.joblib
-- Metrics: models/gaussian_nb.json
+- SHA256: bb8eb8b9e6eac89ef43e29dbcfe23ff8757965db35bddc5ac4001b8ae741738e
+- Metadata: models/gaussian_nb_metadata.json
 
 ## 5. Logistic Regression Elastic-Net + Feature Engineering (recommended)
 
@@ -182,7 +186,9 @@
 ### Saved Artifacts
 
 - Model: models/lr_elasticnet_fe.joblib
-- Metrics: models/lr_elasticnet_fe.json
+- SHA256: f8afda3a9871ab9275e2e2c39ad8ab28b3517eae4e935f03116cc16d00c4dcb1
+- Metadata: models/lr_elasticnet_fe_metadata.json
+- Loading needs src/lr_bayes_features.py importable (run from the repository root)
 
 ## 6. Linear Discriminant Analysis + Feature Engineering (best Bayes-family model)
 
@@ -214,7 +220,9 @@
 ### Saved Artifacts
 
 - Model: models/lda_fe.joblib
-- Metrics: models/lda_fe.json
+- SHA256: cb20da29e72ada9f7807547cf276e24a1cc0f5b644edb9ee29ac05d9bdb2cdcc
+- Metadata: models/lda_fe_metadata.json
+- Loading needs src/lr_bayes_features.py importable (run from the repository root)
 
 ## 7. Linear Regression (OLS): without vs with Feature Engineering
 
@@ -277,7 +285,9 @@
 ### Saved Artifacts
 
 - Model: models/ridge_fe.joblib
-- Metrics: models/ridge_fe.json
+- SHA256: ef7109e9b420657e4f731b0be896c31fe6d82e2d0776b73ffc7fa049d7a8dab8
+- Metadata: models/ridge_fe_metadata.json
+- Loading needs src/lr_bayes_features.py importable (run from the repository root)
 
 ## 9. Polynomial Regression (degree 2, Ridge) + Feature Engineering
 

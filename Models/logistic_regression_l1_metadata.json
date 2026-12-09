@@ -1,0 +1,414 @@
+{
+    "model_name": "logistic_regression_l1",
+    "algorithm": "Logistic Regression (L1 / Lasso)",
+    "family": "Logistic regression",
+    "role": "Part 2 model (no feature engineering)",
+    "author": "Lalithambica",
+    "created_at_utc": "2026-12-09T18:18:43.156837+00:00",
+    "source_notebook": "FinalProject.ipynb (Part 2, cells 12-23)",
+    "model_path": "models/logistic_regression_l1.joblib",
+    "model_sha256": "39fdd71b721cbe331ece0de34c4c235c92705da8891a5b2538277e5d884251eb",
+    "model_size_bytes": 8365,
+    "estimator_class": "LogisticRegression",
+    "pipeline_steps": [
+        [
+            "prep",
+            "ColumnTransformer"
+        ],
+        [
+            "clf",
+            "LogisticRegression"
+        ]
+    ],
+    "hyperparameters": {
+        "C": 0.1,
+        "class_weight": "balanced",
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 1.0,
+        "max_iter": 5000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 42,
+        "solver": "liblinear",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+    },
+    "tuned_hyperparameters": {
+        "clf__C": 0.1
+    },
+    "tuning": {
+        "method": "GridSearchCV",
+        "scoring": "average_precision",
+        "cv": "the 5 folds below",
+        "refit_on": "full training set (5634 rows)",
+        "search_space": {
+            "clf__C": [
+                0.0001,
+                0.00031622776601683794,
+                0.001,
+                0.0031622776601683794,
+                0.01,
+                0.03162277660168379,
+                0.1,
+                0.31622776601683794,
+                1.0,
+                3.1622776601683795,
+                10.0,
+                31.622776601683793,
+                100.0
+            ]
+        },
+        "baseline_default_hyperparameters": {
+            "clf__C": 1.0
+        },
+        "baseline_cv_average_precision": {
+            "mean": 0.6600071072239407,
+            "std": 0.019512212037970024
+        }
+    },
+    "dataset": {
+        "filename": "Telco-Customer-Churn.csv",
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "total_samples": 7043,
+        "training_samples": 5634,
+        "reserved_test_samples": 1409,
+        "training_split_sha256": "9060d3bbb66e745579f58db91b13205e134e6c25f8eb866af8c61c08d8401115",
+        "test_split_sha256": "aad552ce594bbb60508f760d867cb8ba0674861a958312d056654f49f5f3b8f0",
+        "training_membership_sha256": "03f1288730da673d41b8eb48eacb6fd6f5927e81e41c8c43977d22829c9c6ea7",
+        "test_membership_sha256": "5a1e4151edce41bd187447ed585a7eb43c386eb90143450f71cadf72158dcb73",
+        "checksum_method": "SHA-256 of little-endian int64 index bytes; membership fingerprints use sorted indices.",
+        "test_size": 0.2,
+        "stratified": true,
+        "random_state": 42,
+        "target": "Churn",
+        "positive_class": 1,
+        "negative_class": 0,
+        "test_set_used_for_evaluation": true,
+        "test_set_note": "The test set was scored once, after all models were tuned and selected on 5-fold CV of the training set."
+    },
+    "preprocessing": {
+        "input_feature_order": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+        ],
+        "original_feature_count": 19,
+        "feature_engineering": false,
+        "feature_engineering_function": null,
+        "feature_engineering_steps": null,
+        "numeric_features": [
+            "tenure",
+            "MonthlyCharges",
+            "TotalCharges"
+        ],
+        "categorical_features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+        ],
+        "encoded_feature_count": 46,
+        "encoded_feature_names": [
+            "num__tenure",
+            "num__MonthlyCharges",
+            "num__TotalCharges",
+            "cat__gender_Female",
+            "cat__gender_Male",
+            "cat__SeniorCitizen_No",
+            "cat__SeniorCitizen_Yes",
+            "cat__Partner_No",
+            "cat__Partner_Yes",
+            "cat__Dependents_No",
+            "cat__Dependents_Yes",
+            "cat__PhoneService_No",
+            "cat__PhoneService_Yes",
+            "cat__MultipleLines_No",
+            "cat__MultipleLines_No phone service",
+            "cat__MultipleLines_Yes",
+            "cat__InternetService_DSL",
+            "cat__InternetService_Fiber optic",
+            "cat__InternetService_No",
+            "cat__OnlineSecurity_No",
+            "cat__OnlineSecurity_No internet service",
+            "cat__OnlineSecurity_Yes",
+            "cat__OnlineBackup_No",
+            "cat__OnlineBackup_No internet service",
+            "cat__OnlineBackup_Yes",
+            "cat__DeviceProtection_No",
+            "cat__DeviceProtection_No internet service",
+            "cat__DeviceProtection_Yes",
+            "cat__TechSupport_No",
+            "cat__TechSupport_No internet service",
+            "cat__TechSupport_Yes",
+            "cat__StreamingTV_No",
+            "cat__StreamingTV_No internet service",
+            "cat__StreamingTV_Yes",
+            "cat__StreamingMovies_No",
+            "cat__StreamingMovies_No internet service",
+            "cat__StreamingMovies_Yes",
+            "cat__Contract_Month-to-month",
+            "cat__Contract_One year",
+            "cat__Contract_Two year",
+            "cat__PaperlessBilling_No",
+            "cat__PaperlessBilling_Yes",
+            "cat__PaymentMethod_Bank transfer (automatic)",
+            "cat__PaymentMethod_Credit card (automatic)",
+            "cat__PaymentMethod_Electronic check",
+            "cat__PaymentMethod_Mailed check"
+        ],
+        "column_transformer": [
+            [
+                "num",
+                "StandardScaler",
+                [
+                    "tenure",
+                    "MonthlyCharges",
+                    "TotalCharges"
+                ]
+            ],
+            [
+                "cat",
+                "OneHotEncoder",
+                [
+                    "gender",
+                    "SeniorCitizen",
+                    "Partner",
+                    "Dependents",
+                    "PhoneService",
+                    "MultipleLines",
+                    "InternetService",
+                    "OnlineSecurity",
+                    "OnlineBackup",
+                    "DeviceProtection",
+                    "TechSupport",
+                    "StreamingTV",
+                    "StreamingMovies",
+                    "Contract",
+                    "PaperlessBilling",
+                    "PaymentMethod"
+                ]
+            ]
+        ],
+        "class_balancing": "class_weight='balanced'",
+        "fold_local_preprocessing": true
+    },
+    "cross_validation": {
+        "method": "StratifiedKFold",
+        "n_splits": 5,
+        "shuffle": true,
+        "random_state": 42,
+        "checksum": "e28ced4135cc9fea1a9f6328ee62c34b9b1062899db94a2c5777206d14c39140",
+        "checksum_method": "SHA-256 over ordered fold partitions, each prefixed with its length as little-endian int64.",
+        "primary_metric": "average_precision",
+        "primary_metric_note": "Average precision is used as the project's PR-AUC measure.",
+        "threshold_note": "accuracy, precision, recall, F1, specificity and MCC use the 0.5 threshold",
+        "metrics": {
+            "average_precision": {
+                "mean": 0.6603563626653907,
+                "std": 0.015161640217992635,
+                "fold_scores": [
+                    0.6454987183976884,
+                    0.6401901726888763,
+                    0.6755661500492202,
+                    0.6771305543762768,
+                    0.6633962178148913
+                ]
+            },
+            "roc_auc": {
+                "mean": 0.8450279122933833,
+                "std": 0.011889642956899206,
+                "fold_scores": [
+                    0.8472484772106699,
+                    0.8255598371382871,
+                    0.8404262194432326,
+                    0.8615655243727076,
+                    0.8503395033020185
+                ]
+            },
+            "accuracy": {
+                "mean": 0.7497354614098323,
+                "std": 0.014453927563068946,
+                "fold_scores": [
+                    0.7648624667258208,
+                    0.7284826974267968,
+                    0.7364685004436557,
+                    0.7595385980479148,
+                    0.7593250444049734
+                ]
+            },
+            "precision": {
+                "mean": 0.5185530494806475,
+                "std": 0.01787585866830229,
+                "fold_scores": [
+                    0.537117903930131,
+                    0.49230769230769234,
+                    0.5021097046413502,
+                    0.5294117647058824,
+                    0.5318181818181819
+                ]
+            },
+            "recall": {
+                "mean": 0.7986622073578594,
+                "std": 0.032384530934876816,
+                "fold_scores": [
+                    0.822742474916388,
+                    0.7491638795986622,
+                    0.7959866220735786,
+                    0.842809364548495,
+                    0.782608695652174
+                ]
+            },
+            "f1": {
+                "mean": 0.6286983757912906,
+                "std": 0.02144308635940145,
+                "fold_scores": [
+                    0.6499339498018494,
+                    0.5941644562334217,
+                    0.6157826649417852,
+                    0.6503225806451612,
+                    0.6332882273342354
+                ]
+            },
+            "specificity": {
+                "mean": 0.7320654364474353,
+                "std": 0.01354573236916381,
+                "fold_scores": [
+                    0.7439613526570048,
+                    0.7210144927536232,
+                    0.714975845410628,
+                    0.7294685990338164,
+                    0.750906892382104
+                ]
+            },
+            "balanced_accuracy": {
+                "mean": 0.7653638219026474,
+                "std": 0.018822013672301602,
+                "fold_scores": [
+                    0.7833519137866964,
+                    0.7350891861761426,
+                    0.7554812337421033,
+                    0.7861389817911557,
+                    0.766757794017139
+                ]
+            },
+            "mcc": {
+                "mean": 0.4767739772815607,
+                "std": 0.03341949906880632,
+                "fold_scores": [
+                    0.5094025452327058,
+                    0.4230805652523879,
+                    0.4569766414367918,
+                    0.5115214087379194,
+                    0.4828887257479987
+                ]
+            },
+            "log_loss": {
+                "mean": 0.49306589709641735,
+                "std": 0.010238133917072699,
+                "fold_scores": [
+                    0.48600307352360395,
+                    0.5092206730893208,
+                    0.49870385770272996,
+                    0.4917410108492382,
+                    0.479660870317194
+                ]
+            },
+            "brier_score": {
+                "mean": 0.165508039573473,
+                "std": 0.004985605070631168,
+                "fold_scores": [
+                    0.16210371970486767,
+                    0.1733739321714224,
+                    0.168541935328982,
+                    0.16436069781221646,
+                    0.15915991284987643
+                ]
+            }
+        },
+        "train_average_precision": 0.6631930100018303,
+        "pr_auc_gap": 0.002836647336439624
+    },
+    "test_metrics": {
+        "average_precision": 0.6363208202178392,
+        "roc_auc": 0.8415846443979436,
+        "accuracy": 0.7388218594748048,
+        "precision": 0.5051724137931034,
+        "recall": 0.7834224598930482,
+        "f1": 0.6142557651991615,
+        "specificity": 0.7227053140096619,
+        "balanced_accuracy": 0.7530638869513551,
+        "mcc": 0.45412444900243704,
+        "log_loss": 0.4978419822722652,
+        "brier_score": 0.16851197082336747,
+        "true_negatives": 748,
+        "false_positives": 287,
+        "false_negatives": 81,
+        "true_positives": 293
+    },
+    "prediction_policy": {
+        "classification": "predict",
+        "risk_probability": "predict_proba",
+        "positive_probability_column": 1,
+        "default_threshold": 0.5,
+        "f1_threshold_from_oof_training_predictions": 0.5641343719407591,
+        "threshold_tuned": false,
+        "post_hoc_calibration": false,
+        "input": "a DataFrame with the 19 raw feature columns (customerID and Churn removed, TotalCharges numeric, SeniorCitizen as 'No'/'Yes')"
+    },
+    "selection_rationale": [
+        "Best C by 5-fold CV PR-AUC on the training set; train vs validation PR-AUC gap is small (no overfitting)."
+    ],
+    "limitations": [
+        "Accuracy and precision are lower than for unweighted models because class_weight='balanced' makes it predict churn more often; PR-AUC and ROC-AUC do not depend on this.",
+        "Pickled with scikit-learn 1.9.1; load it with the same version."
+    ],
+    "serialization_verification": {
+        "reloaded_in_same_process": true,
+        "reloaded_in_fresh_process": true,
+        "verification_samples": 1409,
+        "sample_source": "reserved test partition",
+        "predictions_identical": true,
+        "maximum_difference": 0.0,
+        "passed": true
+    },
+    "environment": {
+        "python": "3.12.4",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "joblib": "1.6.0"
+    }
+}
