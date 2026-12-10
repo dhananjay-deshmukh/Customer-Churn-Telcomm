@@ -1,0 +1,17 @@
+{
+  "model_name": "Ridge + feature engineering (calibrated)",
+  "threshold": 0.34,
+  "alpha": 0.31622776601683794,
+  "cv_pr_auc_mean": 0.6739,
+  "cv_pr_auc_std": 0.016,
+  "test": {
+    "pr_auc": 0.6589,
+    "roc_auc": 0.8459,
+    "accuracy": 0.7722,
+    "precision": 0.5556,
+    "recall": 0.7086,
+    "f1": 0.6228
+  },
+  "author": "Lalithambica",
+  "calibration": "Platt (sigmoid) on 5-fold out-of-fold scores"
+}
